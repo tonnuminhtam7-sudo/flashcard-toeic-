@@ -1,0 +1,5089 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PastelLexis TOEIC — Studio Flashcard & Ôn Tập Từ Vựng Thông Minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PASTEL THEME ARCHITECTURE (LIGHT & DARK MODE)
+       ========================================================================== */
+    :root {
+      /* Pastel Light Mode Palette */
+      --bg-canvas: #fdf8fb;
+      --bg-gradient: radial-gradient(circle at 12% 15%, #ffe6f0 0%, transparent 42%),
+                     radial-gradient(circle at 88% 12%, #e4f3ff 0%, transparent 45%),
+                     radial-gradient(circle at 75% 88%, #eafaf1 0%, transparent 45%),
+                     radial-gradient(circle at 18% 85%, #f3eaff 0%, transparent 42%);
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-solid: #ffffff;
+      --bg-elevated: #fff9fc;
+      --bg-muted: #f6eff4;
+      --bg-input: #ffffff;
+
+      /* Pastel Accents */
+      --pastel-pink: #ff8fb1;
+      --pastel-pink-soft: #ffe5ee;
+      --pastel-pink-deep: #d94b78;
+      --pastel-lavender: #a78bfa;
+      --pastel-lavender-soft: #efe9ff;
+      --pastel-lavender-deep: #6d4aff;
+      --pastel-mint: #5cd6a5;
+      --pastel-mint-soft: #e2f9f0;
+      --pastel-mint-deep: #1b8a5a;
+      --pastel-sky: #6cb8ff;
+      --pastel-sky-soft: #e3f2ff;
+      --pastel-sky-deep: #1d6fc2;
+      --pastel-peach: #ffb07c;
+      --pastel-peach-soft: #fff0e5;
+      --pastel-peach-deep: #c45b18;
+      --pastel-lemon: #f7c948;
+      --pastel-lemon-soft: #fff8db;
+
+      /* Typography Colors */
+      --text-primary: #2c243b;
+      --text-secondary: #5f5573;
+      --text-muted: #8c82a1;
+      --text-on-accent: #ffffff;
+
+      /* Borders & Shadows */
+      --border-subtle: rgba(167, 139, 250, 0.22);
+      --border-strong: rgba(217, 75, 120, 0.35);
+      --shadow-sm: 0 4px 14px rgba(109, 74, 255, 0.06);
+      --shadow-md: 0 12px 30px rgba(145, 102, 180, 0.10);
+      --shadow-lg: 0 20px 48px rgba(130, 88, 165, 0.15);
+      --shadow-card: 0 18px 40px -10px rgba(217, 75, 120, 0.16), 0 8px 20px -8px rgba(109, 74, 255, 0.12);
+
+      /* Layout & Radii */
+      --radius-xs: 8px;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-xl: 34px;
+      --radius-pill: 999px;
+
+      /* Transitions */
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      /* Cozy Pastel Twilight Dark Mode */
+      --bg-canvas: #171421;
+      --bg-gradient: radial-gradient(circle at 12% 15%, rgba(255, 143, 177, 0.12) 0%, transparent 45%),
+                     radial-gradient(circle at 88% 12%, rgba(108, 184, 255, 0.12) 0%, transparent 45%),
+                     radial-gradient(circle at 75% 88%, rgba(92, 214, 165, 0.10) 0%, transparent 45%),
+                     radial-gradient(circle at 18% 85%, rgba(167, 139, 250, 0.14) 0%, transparent 45%);
+      --bg-surface: rgba(33, 29, 48, 0.88);
+      --bg-surface-solid: #211d30;
+      --bg-elevated: #29243b;
+      --bg-muted: #2d2740;
+      --bg-input: #1d192b;
+
+      --pastel-pink: #ff9ebb;
+      --pastel-pink-soft: rgba(255, 143, 177, 0.18);
+      --pastel-pink-deep: #ffb3cb;
+      --pastel-lavender: #b9a4ff;
+      --pastel-lavender-soft: rgba(167, 139, 250, 0.18);
+      --pastel-lavender-deep: #cbbaff;
+      --pastel-mint: #6ee7b7;
+      --pastel-mint-soft: rgba(92, 214, 165, 0.16);
+      --pastel-mint-deep: #86efac;
+      --pastel-sky: #85c7ff;
+      --pastel-sky-soft: rgba(108, 184, 255, 0.16);
+      --pastel-sky-deep: #a5d8ff;
+      --pastel-peach: #ffc096;
+      --pastel-peach-soft: rgba(255, 176, 124, 0.16);
+      --pastel-peach-deep: #ffd1b3;
+      --pastel-lemon: #fcd34d;
+      --pastel-lemon-soft: rgba(247, 201, 72, 0.16);
+
+      --text-primary: #f4f0fa;
+      --text-secondary: #c4bdd6;
+      --text-muted: #8e85a6;
+      --text-on-accent: #1a1526;
+
+      --border-subtle: rgba(185, 164, 255, 0.18);
+      --border-strong: rgba(255, 158, 187, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 20px 44px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(185, 164, 255, 0.15);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.18s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* Custom Pastel Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-muted);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--pastel-pink), var(--pastel-lavender));
+      border-radius: 99px;
+    }
+
+    /* ==========================================================================
+       3. APP SHELL & NAVIGATION HEADER
+       ========================================================================== */
+    .app-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 20px 64px;
+    }
+
+    .top-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 22px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 12px;
+      z-index: 90;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-lavender));
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 143, 177, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--pastel-pink-deep), var(--pastel-lavender-deep));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-muted);
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    [data-theme="dark"] .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-surface-solid);
+      color: var(--pastel-pink-deep);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .icon-pill-btn:hover {
+      border-color: var(--pastel-pink);
+      background: var(--pastel-pink-soft);
+    }
+
+    /* ==========================================================================
+       4. STATS RIBBON & TOPIC FILTER BAR
+       ========================================================================== */
+    .stats-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.pink { background: var(--pastel-pink-soft); color: var(--pastel-pink-deep); }
+    .stat-icon.mint { background: var(--pastel-mint-soft); color: var(--pastel-mint-deep); }
+    .stat-icon.lavender { background: var(--pastel-lavender-soft); color: var(--pastel-lavender-deep); }
+    .stat-icon.peach { background: var(--pastel-peach-soft); color: var(--pastel-peach-deep); }
+
+    .stat-value {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pastel-select, .pastel-input {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pastel-select:focus, .pastel-input:focus {
+      border-color: var(--pastel-lavender);
+      box-shadow: 0 0 0 3px var(--pastel-lavender-soft);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-lavender));
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 18px rgba(217, 75, 120, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(217, 75, 120, 0.35);
+    }
+
+    .btn-soft {
+      background: var(--pastel-lavender-soft);
+      color: var(--pastel-lavender-deep);
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+    }
+
+    .btn-soft:hover {
+      background: var(--pastel-lavender);
+      color: #ffffff;
+    }
+
+    .btn-mint {
+      background: var(--pastel-mint-soft);
+      color: var(--pastel-mint-deep);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-mint:hover {
+      background: var(--pastel-mint);
+      color: #ffffff;
+    }
+
+    .btn-peach {
+      background: var(--pastel-peach-soft);
+      color: var(--pastel-peach-deep);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-peach:hover {
+      background: var(--pastel-peach);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       5. VIEW PANELS & 3D FLASHCARD STUDIO
+       ========================================================================== */
+    .view-section {
+      display: none;
+      animation: fadeSlideIn 0.32s var(--ease-smooth);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .flashcard-stage-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .deck-progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-muted);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-lavender), var(--pastel-mint));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    /* 3D Flip Card */
+    .flashcard-scene {
+      perspective: 1400px;
+      width: 100%;
+      height: 390px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.62s var(--ease-spring);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface-solid);
+      border: 2px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .flashcard-face::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: var(--pastel-pink-soft);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .flashcard-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, var(--bg-surface-solid) 60%, var(--pastel-lavender-soft) 100%);
+      border-color: var(--pastel-lavender);
+    }
+
+    .flashcard-face.back::before {
+      background: var(--pastel-mint-soft);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .topic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--pastel-sky-soft);
+      color: var(--pastel-sky-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pos-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--pastel-peach-soft);
+      color: var(--pastel-peach-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .card-actions-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-circle-btn:hover {
+      background: var(--pastel-pink-soft);
+      color: var(--pastel-pink-deep);
+      transform: scale(1.08);
+    }
+
+    .mini-circle-btn.starred {
+      background: var(--pastel-lemon-soft);
+      color: #d97706;
+      border-color: var(--pastel-lemon);
+    }
+
+    .card-center-body {
+      text-align: center;
+      z-index: 2;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .card-word-en {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .card-meaning-vi {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 700;
+      color: var(--pastel-pink-deep);
+      line-height: 1.35;
+    }
+
+    .card-sub-hint {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      background: var(--bg-muted);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      max-width: 90%;
+    }
+
+    .card-bottom-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      z-index: 2;
+    }
+
+    .mastery-pill {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+    .mastery-new { background: var(--bg-muted); color: var(--text-muted); }
+    .mastery-learning { background: var(--pastel-peach-soft); color: var(--pastel-peach-deep); }
+    .mastery-mastered { background: var(--pastel-mint-soft); color: var(--pastel-mint-deep); }
+
+    /* Flashcard Controls */
+    .flashcard-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .nav-arrow-btn {
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-solid);
+      border: 1.5px solid var(--border-subtle);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-arrow-btn:hover {
+      border-color: var(--pastel-lavender);
+      background: var(--pastel-lavender-soft);
+    }
+
+    .srs-rating-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .srs-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .srs-hard { background: var(--pastel-pink-soft); color: var(--pastel-pink-deep); }
+    .srs-hard:hover { background: var(--pastel-pink); color: #fff; }
+
+    .srs-good { background: var(--pastel-sky-soft); color: var(--pastel-sky-deep); }
+    .srs-good:hover { background: var(--pastel-sky); color: #fff; }
+
+    .srs-easy { background: var(--pastel-mint-soft); color: var(--pastel-mint-deep); }
+    .srs-easy:hover { background: var(--pastel-mint); color: #fff; }
+
+    /* ==========================================================================
+       6. PRACTICE MODES & EXAM ARENA
+       ========================================================================== */
+    .mode-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .mode-card {
+      background: var(--bg-surface-solid);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pastel-pink);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mode-card.active {
+      border-color: var(--pastel-pink-deep);
+      background: linear-gradient(145deg, var(--bg-surface-solid), var(--pastel-pink-soft));
+    }
+
+    .mode-card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      background: var(--pastel-lavender-soft);
+      color: var(--pastel-lavender-deep);
+    }
+
+    .practice-arena {
+      background: var(--bg-surface-solid);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1.5px dashed var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .quiz-question-box {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .quiz-prompt-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pastel-lavender-deep);
+      margin-bottom: 8px;
+    }
+
+    .quiz-prompt-word {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .option-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--pastel-lavender);
+      background: var(--pastel-lavender-soft);
+      transform: translateY(-2px);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--bg-muted);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--pastel-mint-soft);
+      border-color: var(--pastel-mint);
+      color: var(--pastel-mint-deep);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--pastel-mint);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--pastel-pink-soft);
+      border-color: var(--pastel-pink);
+      color: var(--pastel-pink-deep);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--pastel-pink);
+      color: #fff;
+    }
+
+    /* Typing Mode */
+    .typing-input-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .typing-field {
+      width: 100%;
+      max-width: 520px;
+      padding: 15px 20px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--pastel-lavender);
+      background: var(--bg-input);
+      outline: none;
+    }
+
+    .typing-field:focus {
+      box-shadow: 0 0 0 4px var(--pastel-lavender-soft);
+    }
+
+    /* Matching Game Grid */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .match-tile {
+      min-height: 82px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-subtle);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .match-tile:hover:not(.matched) {
+      border-color: var(--pastel-sky);
+      background: var(--pastel-sky-soft);
+    }
+
+    .match-tile.selected {
+      border-color: var(--pastel-lavender-deep);
+      background: var(--pastel-lavender-soft);
+      transform: scale(1.03);
+    }
+
+    .match-tile.matched {
+      background: var(--pastel-mint-soft);
+      border-color: var(--pastel-mint);
+      color: var(--pastel-mint-deep);
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .match-tile.shake {
+      animation: shakeAnim 0.36s ease;
+      border-color: var(--pastel-pink-deep);
+      background: var(--pastel-pink-soft);
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* ==========================================================================
+       7. VOCABULARY MANAGER (ADD / EDIT / IMPORT / EXPORT)
+       ========================================================================== */
+    .manager-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-surface-solid);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .vocab-table-wrap {
+      overflow-x: auto;
+      max-height: 620px;
+      overflow-y: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table.vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.vocab-table th {
+      position: sticky;
+      top: 0;
+      background: var(--pastel-lavender-soft);
+      color: var(--pastel-lavender-deep);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      z-index: 5;
+    }
+
+    table.vocab-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    table.vocab-table tr:hover td {
+      background: var(--bg-elevated);
+    }
+
+    /* ==========================================================================
+       8. MODAL & TOAST NOTIFICATIONS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 20, 33, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface-solid);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      max-width: 560px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlideIn 0.25s var(--ease-spring);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 300;
+    }
+
+    .toast-item {
+      background: var(--bg-surface-solid);
+      border-left: 5px solid var(--pastel-pink);
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeSlideIn 0.25s var(--ease-spring);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .stats-ribbon { grid-template-columns: repeat(2, 1fr); }
+      .manager-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .stats-ribbon { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .match-grid { grid-template-columns: repeat(2, 1fr); }
+      .flashcard-scene { height: 350px; }
+      .flashcard-face { padding: 20px; }
+      .top-navbar { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-navbar">
+      <div class="brand-box">
+        <div class="brand-logo">🌸</div>
+        <div>
+          <div class="brand-title">PastelLexis TOEIC</div>
+          <div class="brand-subtitle">Flashcard & Hệ thống Luyện Từ Vựng Toàn Diện</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-view="flashcards" onclick="switchView('flashcards')">
+          🗂️ Flashcard
+        </button>
+        <button class="nav-tab" data-view="practice" onclick="switchView('practice')">
+          🎯 Luyện tập & Kiểm tra
+        </button>
+        <button class="nav-tab" data-view="library" onclick="switchView('library')">
+          ✨ Kho từ & Thêm mới
+        </button>
+        <button class="nav-tab" data-view="stats" onclick="switchView('stats')">
+          📊 Tiến độ học
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-pill-btn" id="voiceSpeedBtn" onclick="cycleSpeechRate()" title="Tốc độ phát âm">
+          🔊 <span id="speechRateLabel">1.0x</span>
+        </button>
+        <button class="icon-pill-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Chuyển giao diện Sáng / Tối">
+          <span id="themeIcon">🌙</span> <span id="themeText">Tối</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SUMMARY STATS RIBBON -->
+    <section class="stats-ribbon">
+      <div class="stat-card">
+        <div class="stat-icon pink">📚</div>
+        <div>
+          <div class="stat-value" id="statTotalWords">0</div>
+          <div class="stat-label">Tổng số từ vựng</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon mint">🌿</div>
+        <div>
+          <div class="stat-value" id="statMastered">0</div>
+          <div class="stat-label">Đã thuộc lòng</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon peach">🔥</div>
+        <div>
+          <div class="stat-value" id="statLearning">0</div>
+          <div class="stat-label">Đang ôn tập</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon lavender">⭐</div>
+        <div>
+          <div class="stat-value" id="statStarred">0</div>
+          <div class="stat-label">Từ đánh dấu sao</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOBAL FILTER & TOPIC TOOLBAR -->
+    <section class="filter-toolbar">
+      <div class="filter-group">
+        <label for="topicFilter" style="font-weight:700;font-size:0.86rem;color:var(--text-secondary);">📂 Chủ đề / Buổi:</label>
+        <select id="topicFilter" class="pastel-select" onchange="applyFilters()">
+          <option value="ALL">Tất cả chủ đề (250 từ)</option>
+        </select>
+
+        <select id="statusFilter" class="pastel-select" onchange="applyFilters()">
+          <option value="ALL">Tất cả trạng thái</option>
+          <option value="NEW">Chưa học</option>
+          <option value="LEARNING">Đang học</option>
+          <option value="MASTERED">Đã thuộc</option>
+          <option value="STARRED">⭐ Đánh dấu sao</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <input type="text" id="globalSearch" class="pastel-input" placeholder="🔍 Tìm từ tiếng Anh hoặc nghĩa..." oninput="applyFilters()" style="min-width:220px;" />
+        <button class="btn-soft" onclick="shuffleDeck()">🔀 Trộn thẻ</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 1: FLASHCARD STUDIO
+         ====================================================================== -->
+    <main id="view-flashcards" class="view-section active">
+      <div class="flashcard-stage-wrapper">
+        <div class="deck-progress-bar">
+          <span id="cardCounterText">Thẻ 1 / 250</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="deckProgressFill"></div>
+          </div>
+          <span id="deckPercentText">0%</span>
+        </div>
+
+        <div class="flashcard-scene" id="flashcardScene" onclick="flipCard()">
+          <div class="flashcard-inner" id="flashcardInner">
+            <!-- FRONT FACE -->
+            <div class="flashcard-face front">
+              <div class="card-top-meta">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <span class="topic-badge" id="cardFrontTopic">Buổi 23 - Part 3</span>
+                  <span class="pos-badge" id="cardFrontPos">n.</span>
+                </div>
+                <div class="card-actions-top" onclick="event.stopPropagation()">
+                  <button class="mini-circle-btn" onclick="speakCurrentWord()" title="Nghe phát âm (Phím A)">🔊</button>
+                  <button class="mini-circle-btn" id="starBtnFront" onclick="toggleStarCurrent()" title="Đánh dấu sao (Phím S)">☆</button>
+                </div>
+              </div>
+
+              <div class="card-center-body">
+                <div class="card-word-en" id="cardFrontWord">Conference</div>
+                <div class="card-sub-hint" id="cardFrontHint">Nhấn vào thẻ hoặc phím Space để xem nghĩa tiếng Việt</div>
+              </div>
+
+              <div class="card-bottom-hint">
+                <span>⌨️ Phím tắt: ← / → chuyển thẻ • Space lật thẻ</span>
+                <span class="mastery-pill mastery-new" id="cardFrontStatus">Mới</span>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <div class="flashcard-face back">
+              <div class="card-top-meta">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <span class="topic-badge" id="cardBackTopic">Buổi 23 - Part 3</span>
+                  <span class="pos-badge" id="cardBackPos">n.</span>
+                </div>
+                <div class="card-actions-top" onclick="event.stopPropagation()">
+                  <button class="mini-circle-btn" onclick="speakCurrentWord()" title="Nghe phát âm">🔊</button>
+                  <button class="mini-circle-btn" id="starBtnBack" onclick="toggleStarCurrent()" title="Đánh dấu sao">☆</button>
+                </div>
+              </div>
+
+              <div class="card-center-body">
+                <div style="font-size:1.05rem;font-weight:700;color:var(--text-secondary);" id="cardBackWordRef">Conference</div>
+                <div class="card-meaning-vi" id="cardBackMeaning">Hội nghị</div>
+                <div class="card-sub-hint" id="cardBackExtra" style="display:none;"></div>
+              </div>
+
+              <div class="card-bottom-hint">
+                <span>Đánh giá mức độ ghi nhớ bên dưới 👇</span>
+                <span class="mastery-pill mastery-new" id="cardBackStatus">Mới</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation & Auto-play -->
+        <div class="flashcard-controls">
+          <button class="nav-arrow-btn" onclick="prevCard()">⬅️ Thẻ trước</button>
+          <button class="btn-soft" onclick="flipCard()">🔄 Lật thẻ (Space)</button>
+          <button class="btn-soft" id="autoPlayBtn" onclick="toggleAutoPlay()">▶️ Tự động chạy</button>
+          <button class="nav-arrow-btn" onclick="nextCard()">Thẻ tiếp ➡️</button>
+        </div>
+
+        <!-- Spaced Repetition Self-Rating -->
+        <div class="srs-rating-bar">
+          <span style="font-size:0.85rem;font-weight:700;color:var(--text-secondary);">Mức độ nhớ từ này:</span>
+          <button class="srs-btn srs-hard" onclick="rateCurrentCard('LEARNING')">😓 Chưa nhớ (Ôn lại)</button>
+          <button class="srs-btn srs-good" onclick="rateCurrentCard('GOOD')">🙂 Tạm nhớ</button>
+          <button class="srs-btn srs-easy" onclick="rateCurrentCard('MASTERED')">🥳 Đã thuộc lòng</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         VIEW 2: MULTI-MODE PRACTICE & TIMED EXAM
+         ====================================================================== -->
+    <section id="view-practice" class="view-section">
+      <div class="mode-selector-grid">
+        <button class="mode-card active" id="modeCard-mcq" onclick="selectPracticeMode('mcq')">
+          <div class="mode-card-icon">🎯</div>
+          <h3>1. Trắc nghiệm 4 đáp án</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">Chọn nghĩa tiếng Việt hoặc từ tiếng Anh chuẩn xác với phản hồi tức thì.</p>
+        </button>
+
+        <button class="mode-card" id="modeCard-typing" onclick="selectPracticeMode('typing')">
+          <div class="mode-card-icon" style="background:var(--pastel-mint-soft);color:var(--pastel-mint-deep);">⌨️</div>
+          <h3>2. Luyện gõ chính tả</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">Nhìn nghĩa tiếng Việt & từ loại, gõ lại chính xác cụm từ tiếng Anh.</p>
+        </button>
+
+        <button class="mode-card" id="modeCard-match" onclick="selectPracticeMode('match')">
+          <div class="mode-card-icon" style="background:var(--pastel-sky-soft);color:var(--pastel-sky-deep);">🧩</div>
+          <h3>3. Ghép thẻ tốc độ</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">Nối nhanh 6 cặp từ Anh - Việt trong thời gian ngắn nhất.</p>
+        </button>
+
+        <button class="mode-card" id="modeCard-exam" onclick="selectPracticeMode('exam')">
+          <div class="mode-card-icon" style="background:var(--pastel-peach-soft);color:var(--pastel-peach-deep);">⏱️</div>
+          <h3>4. Kiểm tra Tổng hợp</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">Bài thi 15 câu tính giờ, chấm điểm thang 10 và thống kê câu sai.</p>
+        </button>
+      </div>
+
+      <div class="practice-arena" id="practiceArena">
+        <!-- Dynamically rendered practice content -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: VOCABULARY LIBRARY & CUSTOM ADD / IMPORT / EXPORT
+         ====================================================================== -->
+    <section id="view-library" class="view-section">
+      <div class="manager-grid">
+        <!-- Left Column: Add / Bulk Import Form -->
+        <div class="panel-card">
+          <h3 style="margin-bottom:6px;color:var(--pastel-pink-deep);">➕ Thêm từ vựng mới</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;">
+            Dữ liệu tự động lưu vĩnh viễn trên trình duyệt của bạn, không cần chạm vào code!
+          </p>
+
+          <form id="addWordForm" onsubmit="handleAddWord(event)">
+            <div class="form-field">
+              <label for="inputEn">Từ / Cụm từ tiếng Anh *</label>
+              <input type="text" id="inputEn" class="pastel-input" placeholder="VD: Negotiate a contract" required />
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="form-field">
+                <label for="inputPos">Từ loại *</label>
+                <select id="inputPos" class="pastel-select">
+                  <option value="n.">n. (Danh từ)</option>
+                  <option value="v.">v. (Động từ)</option>
+                  <option value="adj.">adj. (Tính từ)</option>
+                  <option value="adv.">adv. (Trạng từ)</option>
+                  <option value="n. phr.">n. phr. (Cụm danh từ)</option>
+                  <option value="v. phr.">v. phr. (Cụm động từ)</option>
+                  <option value="adj. phr.">adj. phr. (Cụm tính từ)</option>
+                  <option value="prep. phr.">prep. phr. (Cụm giới từ)</option>
+                  <option value="phrase">phrase (Thành ngữ/Cụm)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="inputTopic">Chủ đề / Buổi học</label>
+                <input type="text" id="inputTopic" class="pastel-input" list="topicSuggestions" placeholder="VD: Buổi 24 - Part 5" value="Từ vựng tự thêm" />
+                <datalist id="topicSuggestions"></datalist>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="inputVi">Nghĩa tiếng Việt *</label>
+              <input type="text" id="inputVi" class="pastel-input" placeholder="VD: Đàm phán hợp đồng" required />
+            </div>
+
+            <div class="form-field">
+              <label for="inputExample">Ví dụ hoặc ghi nhớ nhanh (tùy chọn)</label>
+              <input type="text" id="inputExample" class="pastel-input" placeholder="VD: We will negotiate a contract tomorrow." />
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:4px;">
+              ✨ Lưu vào bộ Flashcard
+            </button>
+          </form>
+
+          <hr style="border:none;border-top:1.5px dashed var(--border-subtle);margin:22px 0;" />
+
+          <h4 style="margin-bottom:8px;color:var(--pastel-lavender-deep);">📥 Nhập nhanh nhiều từ cùng lúc</h4>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
+            Mỗi dòng 1 từ theo định dạng: <code>Từ tiếng Anh | Từ loại | Nghĩa tiếng Việt</code>
+          </p>
+          <textarea id="bulkImportText" class="pastel-input" rows="4" style="width:100%;resize:vertical;" placeholder="Deadline | n. | Hạn chót&#10;Comply with | v. phr. | Tuân thủ theo"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-mint" onclick="handleBulkImport()" style="flex:1;justify-content:center;">⚡ Thêm hàng loạt</button>
+          </div>
+
+          <hr style="border:none;border-top:1.5px dashed var(--border-subtle);margin:20px 0;" />
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-soft" onclick="exportBackupJSON()" style="flex:1;justify-content:center;">💾 Xuất file sao lưu</button>
+            <label class="btn-peach" style="flex:1;justify-content:center;cursor:pointer;">
+              📂 Nhập file JSON
+              <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Column: Full Searchable Vocabulary Table -->
+        <div class="panel-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+            <div>
+              <h3 style="color:var(--pastel-lavender-deep);">📖 Danh sách từ vựng (<span id="tableCountBadge">0</span> từ)</h3>
+              <p style="font-size:0.82rem;color:var(--text-muted);">Bấm vào nút 🔊 để nghe, ✏️ để chỉnh sửa hoặc 🗑️ để xóa từ.</p>
+            </div>
+            <button class="icon-pill-btn" onclick="resetToDefaultDeck()" style="color:var(--pastel-pink-deep);">
+              🔄 Khôi phục bộ TOEIC gốc
+            </button>
+          </div>
+
+          <div class="vocab-table-wrap">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th style="width:44px;">#</th>
+                  <th>Từ tiếng Anh</th>
+                  <th style="width:95px;">Từ loại</th>
+                  <th>Nghĩa tiếng Việt</th>
+                  <th style="width:140px;">Chủ đề</th>
+                  <th style="width:120px;text-align:right;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="vocabTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: LEARNING ANALYTICS & PROGRESS BY TOPIC
+         ====================================================================== -->
+    <section id="view-stats" class="view-section">
+      <div class="panel-card" style="margin-bottom:20px;">
+        <h3 style="margin-bottom:8px;color:var(--pastel-pink-deep);">📊 Thống kê tiến độ học tập theo từng Buổi TOEIC</h3>
+        <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:18px;">
+          Theo dõi tỷ lệ thuộc từ của từng chủ đề để ưu tiên ôn tập những phần còn yếu.
+        </p>
+        <div id="topicProgressContainer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="margin-bottom:8px;color:var(--pastel-lavender-deep);">🏆 Lịch sử các bài kiểm tra gần đây</h3>
+        <div id="examHistoryContainer" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- EDIT WORD MODAL -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="color:var(--pastel-pink-deep);">✏️ Chỉnh sửa từ vựng</h3>
+        <button class="mini-circle-btn" onclick="closeEditModal()">✕</button>
+      </div>
+      <form id="editWordForm" onsubmit="saveEditedWord(event)">
+        <input type="hidden" id="editWordId" />
+        <div class="form-field">
+          <label for="editEn">Từ / Cụm từ tiếng Anh</label>
+          <input type="text" id="editEn" class="pastel-input" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-field">
+            <label for="editPos">Từ loại</label>
+            <input type="text" id="editPos" class="pastel-input" required />
+          </div>
+          <div class="form-field">
+            <label for="editTopic">Chủ đề / Buổi</label>
+            <input type="text" id="editTopic" class="pastel-input" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="editVi">Nghĩa tiếng Việt</label>
+          <input type="text" id="editVi" class="pastel-input" required />
+        </div>
+        <div class="form-field">
+          <label for="editExample">Ví dụ / Ghi chú</label>
+          <input type="text" id="editExample" class="pastel-input" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+          <button type="button" class="icon-pill-btn" onclick="closeEditModal()">Hủy</button>
+          <button type="submit" class="btn-primary">💾 Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION ENGINE
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. PRELOADED 250 TOEIC VOCABULARY DATASET (FROM TỪ VỰNG TOEIC_2.PDF)
+       ------------------------------------------------------------------------ */
+    const DEFAULT_VOCABULARY = [
+  {
+    "en": "Conference",
+    "pos": "n.",
+    "vi": "Hội nghị",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_001",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Material",
+    "pos": "n.",
+    "vi": "Chất liệu",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_002",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Special cleaning products",
+    "pos": "n. phr.",
+    "vi": "Các sản phẩm giặt tẩy chuyên dụng",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_003",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Damage the fabric",
+    "pos": "v. phr.",
+    "vi": "Làm hỏng vải",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_004",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Expedite a service",
+    "pos": "v. phr.",
+    "vi": "Đẩy nhanh dịch vụ",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_005",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Rush a service",
+    "pos": "v. phr.",
+    "vi": "Đẩy nhanh dịch vụ",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_006",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Clinic",
+    "pos": "n.",
+    "vi": "Phòng khám",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_007",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Present at the patient care workshop",
+    "pos": "v. phr.",
+    "vi": "Thuyết trình tại hội thảo về chăm sóc bệnh nhân",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_008",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Realize",
+    "pos": "v.",
+    "vi": "Nhận ra",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_009",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Give someone a ride",
+    "pos": "v. phr.",
+    "vi": "Chở ai đó",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_010",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Letter of recommendation",
+    "pos": "n. phr.",
+    "vi": "Thư tiến cử",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_011",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Prescription",
+    "pos": "n.",
+    "vi": "Đơn thuốc",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_012",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Postpone",
+    "pos": "v.",
+    "vi": "Trì hoãn, hoãn lại",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_013",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Reserve a table",
+    "pos": "v. phr.",
+    "vi": "Đặt bàn (nhà hàng)",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_014",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Time reporting system",
+    "pos": "n. phr.",
+    "vi": "Hệ thống chấm công",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_015",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Documentation",
+    "pos": "n.",
+    "vi": "Tài liệu, hồ sơ, giấy tờ",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_016",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "What do you mean?",
+    "pos": "phrase",
+    "vi": "Ý bạn là gì?",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_017",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A guide",
+    "pos": "n.",
+    "vi": "Người hướng dẫn / tài liệu hướng dẫn",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_018",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "In the meantime",
+    "pos": "adv. phr.",
+    "vi": "Trong thời gian đó",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_019",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Necessary",
+    "pos": "adj.",
+    "vi": "Cần thiết, thiết yếu",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_020",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Author a manual",
+    "pos": "v. phr.",
+    "vi": "Viết tài liệu hướng dẫn sử dụng",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_021",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A carpet installer",
+    "pos": "n. phr.",
+    "vi": "Thợ lắp đặt thảm",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_022",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Interior designers",
+    "pos": "n. phr.",
+    "vi": "Nhà thiết kế nội thất",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_023",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Cleaning staff",
+    "pos": "n. phr.",
+    "vi": "Nhân viên vệ sinh",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_024",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Office receptionists",
+    "pos": "n. phr.",
+    "vi": "Nhân viên lễ tân văn phòng",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_025",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Vacuum the carpet",
+    "pos": "v. phr.",
+    "vi": "Hút bụi thảm",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_026",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Stains",
+    "pos": "n.",
+    "vi": "Các vết bẩn",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_027",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Shampoo (the carpet)",
+    "pos": "v. phr.",
+    "vi": "Giặt thảm bằng dung dịch làm sạch chuyên dụng",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_028",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Steam cleaning machine",
+    "pos": "n. phr.",
+    "vi": "Máy làm sạch bằng hơi nước",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_029",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Take a break",
+    "pos": "v. phr.",
+    "vi": "Nghỉ giải lao, nghỉ ngơi một lát",
+    "topic": "Buổi 23 - Part 3",
+    "id": "toeic_030",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be equipped with",
+    "pos": "v. phr.",
+    "vi": "Được trang bị",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_031",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Child protection function",
+    "pos": "n. phr.",
+    "vi": "Chức năng bảo vệ trẻ em",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_032",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Prevent unintentional running",
+    "pos": "v. phr.",
+    "vi": "Ngăn máy hoạt động ngoài ý muốn",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_033",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Press the Start button",
+    "pos": "v. phr.",
+    "vi": "Nhấn nút khởi động",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_034",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Otherwise",
+    "pos": "adv./conj.",
+    "vi": "Nếu không thì",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_035",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Signal display",
+    "pos": "n. phr.",
+    "vi": "Màn hình hiển thị tín hiệu",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_036",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Control panel",
+    "pos": "n. phr.",
+    "vi": "Bảng điều khiển",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_037",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Appliance door",
+    "pos": "n. phr.",
+    "vi": "Cửa thiết bị",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_038",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Avoid injury",
+    "pos": "v. phr.",
+    "vi": "Tránh bị thương",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_039",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Wash cycle",
+    "pos": "n. phr.",
+    "vi": "Chu trình rửa",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_040",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be suspended",
+    "pos": "v. phr.",
+    "vi": "Bị tạm ngưng",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_041",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Emit steam",
+    "pos": "v. phr.",
+    "vi": "Tỏa ra hơi nước",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_042",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Inform",
+    "pos": "v.",
+    "vi": "Thông báo",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_043",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Assistant",
+    "pos": "n.",
+    "vi": "Trợ lý",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_044",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "User interface",
+    "pos": "n. phr.",
+    "vi": "Giao diện người dùng",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_045",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Valuable",
+    "pos": "adj.",
+    "vi": "Quý giá",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_046",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Remarkable",
+    "pos": "adj.",
+    "vi": "Đáng chú ý",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_047",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Attention to detail",
+    "pos": "n. phr.",
+    "vi": "Sự chú trọng đến chi tiết",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_048",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Quality",
+    "pos": "n.",
+    "vi": "Phẩm chất, chất lượng",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_049",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Hidden",
+    "pos": "adj.",
+    "vi": "Ẩn giấu",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_050",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Promote",
+    "pos": "v.",
+    "vi": "Thăng chức; thúc đẩy",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_051",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Position",
+    "pos": "n.",
+    "vi": "Vị trí, chức vụ",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_052",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Participation",
+    "pos": "n.",
+    "vi": "Sự tham gia",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_053",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Monitor",
+    "pos": "v.",
+    "vi": "Giám sát",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_054",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Loyal",
+    "pos": "adj.",
+    "vi": "Trung thành",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_055",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Value",
+    "pos": "v.",
+    "vi": "Coi trọng, đánh giá cao",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_056",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Disruption",
+    "pos": "n.",
+    "vi": "Sự gián đoạn, xáo trộn",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_057",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Routine",
+    "pos": "n.",
+    "vi": "Lịch trình thường nhật, thói quen",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_058",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Raise",
+    "pos": "n.",
+    "vi": "Sự tăng lương",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_059",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Supervisor",
+    "pos": "n.",
+    "vi": "Người giám sát",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_060",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Approve",
+    "pos": "v.",
+    "vi": "Phê duyệt, chấp thuận",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_061",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Board of managers",
+    "pos": "n. phr.",
+    "vi": "Ban giám đốc",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_062",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Efficiency",
+    "pos": "n.",
+    "vi": "Hiệu suất, sự hiệu quả",
+    "topic": "Buổi 22 - Part 6",
+    "id": "toeic_063",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Schedule an appointment",
+    "pos": "v. phr.",
+    "vi": "Sắp xếp lịch hẹn",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_064",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Make a reservation",
+    "pos": "v. phr.",
+    "vi": "Đặt chỗ",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_065",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Via phone or email",
+    "pos": "prep. phr.",
+    "vi": "Qua điện thoại hoặc email",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_066",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be promoted to a position",
+    "pos": "v. phr.",
+    "vi": "Được thăng chức lên vị trí",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_067",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Newly created position",
+    "pos": "n. phr.",
+    "vi": "Vị trí mới được tạo ra",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_068",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Effective November 14",
+    "pos": "adj. phr.",
+    "vi": "Có hiệu lực từ ngày 14 tháng 11",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_069",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Customer service department",
+    "pos": "n. phr.",
+    "vi": "Bộ phận dịch vụ khách hàng",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_070",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Work closely with",
+    "pos": "v. phr.",
+    "vi": "Làm việc chặt chẽ với",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_071",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "General manager",
+    "pos": "n. phr.",
+    "vi": "Tổng giám đốc",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_072",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Monitor employee performance",
+    "pos": "v. phr.",
+    "vi": "Theo dõi hiệu suất làm việc của nhân viên",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_073",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Conduct a survey",
+    "pos": "v. phr.",
+    "vi": "Tiến hành khảo sát",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_074",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Consumer demand",
+    "pos": "n. phr.",
+    "vi": "Nhu cầu của người tiêu dùng",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_075",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be likely to purchase",
+    "pos": "adj. phr.",
+    "vi": "Có khả năng mua hàng",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_076",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Eco-friendly products",
+    "pos": "n. phr.",
+    "vi": "Sản phẩm thân thiện với môi trường",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_077",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be on the rise",
+    "pos": "v. phr.",
+    "vi": "Đang có xu hướng gia tăng",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_078",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Due to its convenience",
+    "pos": "prep. phr.",
+    "vi": "Do sự tiện lợi của nó",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_079",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Nutritional quality",
+    "pos": "n. phr.",
+    "vi": "Chất lượng dinh dưỡng",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_080",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "File a report",
+    "pos": "v. phr.",
+    "vi": "Nộp báo cáo",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_081",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Submit a report",
+    "pos": "v. phr.",
+    "vi": "Gửi báo cáo",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_082",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "During the course of a project",
+    "pos": "prep. phr.",
+    "vi": "Trong suốt quá trình thực hiện dự án",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_083",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be responsible for",
+    "pos": "adj. phr.",
+    "vi": "Chịu trách nhiệm cho...",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_084",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "The selection of potential sites",
+    "pos": "n. phr.",
+    "vi": "Việc lựa chọn các địa điểm tiềm năng",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_085",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Conduct an appraisal",
+    "pos": "v. phr.",
+    "vi": "Tiến hành thẩm định",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_086",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Building sites",
+    "pos": "n. phr.",
+    "vi": "Các địa điểm xây dựng",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_087",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Subway closures",
+    "pos": "n. phr.",
+    "vi": "Việc đóng cửa các tuyến tàu điện ngầm",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_088",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Replacement work",
+    "pos": "n. phr.",
+    "vi": "Công việc thay thế",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_089",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Shuttle bus service",
+    "pos": "n. phr.",
+    "vi": "Dịch vụ xe buýt trung chuyển",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_090",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be available for commuters",
+    "pos": "adj. phr.",
+    "vi": "Có sẵn phục vụ người đi lại",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_091",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Dine at a restaurant",
+    "pos": "v. phr.",
+    "vi": "Ăn uống tại nhà hàng",
+    "topic": "Buổi 20 - Part 5",
+    "id": "toeic_092",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Dinnerware",
+    "pos": "n.",
+    "vi": "Bộ đồ ăn (bát, đĩa, chén...)",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_093",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Place an order",
+    "pos": "v. phr.",
+    "vi": "Đặt hàng",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_094",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Order form",
+    "pos": "n. phr.",
+    "vi": "Phiếu đặt hàng",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_095",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Indicate",
+    "pos": "v.",
+    "vi": "Cho biết",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_096",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A set of 12-piece dinnerware",
+    "pos": "n. phr.",
+    "vi": "Một bộ đồ ăn gồm 12 món",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_097",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Ceramic",
+    "pos": "adj./n.",
+    "vi": "Bằng gốm, sứ",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_098",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Might be a mistake",
+    "pos": "v. phr.",
+    "vi": "Có thể là một sự nhầm lẫn",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_099",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Mean to do something",
+    "pos": "v. phr.",
+    "vi": "Có ý định làm gì",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_100",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be processed",
+    "pos": "v. phr.",
+    "vi": "Được xử lý (đơn hàng)",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_101",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Ideally",
+    "pos": "adv.",
+    "vi": "Lý tưởng nhất là",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_102",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Make sure",
+    "pos": "v. phr.",
+    "vi": "Đảm bảo",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_103",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Annual festival",
+    "pos": "n. phr.",
+    "vi": "Lễ hội hằng năm",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_104",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be held",
+    "pos": "v. phr.",
+    "vi": "Được tổ chức",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_105",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Resident",
+    "pos": "n.",
+    "vi": "Cư dân",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_106",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Offer someone the chance to do something",
+    "pos": "v. phr.",
+    "vi": "Mang đến cho ai cơ hội làm gì",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_107",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Discover",
+    "pos": "v.",
+    "vi": "Khám phá",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_108",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Art gallery",
+    "pos": "n. phr.",
+    "vi": "Phòng trưng bày nghệ thuật",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_109",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Gallery owner",
+    "pos": "n. phr.",
+    "vi": "Chủ phòng trưng bày",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_110",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Participating",
+    "pos": "adj.",
+    "vi": "Tham gia",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_111",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Local restaurant",
+    "pos": "n. phr.",
+    "vi": "Nhà hàng địa phương",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_112",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be available",
+    "pos": "adj. phr.",
+    "vi": "Có sẵn",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_113",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Pandemic",
+    "pos": "n.",
+    "vi": "Đại dịch",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_114",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be hit hard by",
+    "pos": "v. phr.",
+    "vi": "Bị ảnh hưởng nặng nề bởi",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_115",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Significant decline",
+    "pos": "n. phr.",
+    "vi": "Sự sụt giảm đáng kể",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_116",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Adopt measures",
+    "pos": "v. phr.",
+    "vi": "Áp dụng các biện pháp",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_117",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Improve efficiency",
+    "pos": "v. phr.",
+    "vi": "Cải thiện hiệu suất",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_118",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Reduce costs",
+    "pos": "v. phr.",
+    "vi": "Cắt giảm chi phí",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_119",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Cope with",
+    "pos": "v. phr.",
+    "vi": "Đối phó với",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_120",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Financial situation",
+    "pos": "n. phr.",
+    "vi": "Tình hình tài chính",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_121",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Workforce",
+    "pos": "n.",
+    "vi": "Lực lượng lao động",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_122",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Financial stability",
+    "pos": "n. phr.",
+    "vi": "Sự ổn định tài chính",
+    "topic": "Buổi 19 - Part 4",
+    "id": "toeic_123",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Follow up on our conversation",
+    "pos": "v. phr.",
+    "vi": "Tiếp tục trao đổi về cuộc trò chuyện trước đó",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_124",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Import the following items",
+    "pos": "v. phr.",
+    "vi": "Nhập khẩu những mặt hàng sau",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_125",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Confirm",
+    "pos": "v.",
+    "vi": "Xác nhận",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_126",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be in stock",
+    "pos": "v. phr.",
+    "vi": "Có sẵn hàng trong kho",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_127",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Product availability",
+    "pos": "n. phr.",
+    "vi": "Tình trạng sẵn có của sản phẩm",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_128",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Expect the items to be shipped",
+    "pos": "v. phr.",
+    "vi": "Dự kiến hàng hóa được vận chuyển",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_129",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be reached at +...",
+    "pos": "v. phr.",
+    "vi": "Có thể được liên lạc qua...",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_130",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Confirm my order",
+    "pos": "v. phr.",
+    "vi": "Xác nhận đơn đặt hàng",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_131",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Send payment",
+    "pos": "v. phr.",
+    "vi": "Gửi khoản thanh toán",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_132",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Via overnight mail",
+    "pos": "prep. phr.",
+    "vi": "Qua dịch vụ chuyển phát qua đêm",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_133",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A reduction",
+    "pos": "n.",
+    "vi": "Sự giảm",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_134",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A refund",
+    "pos": "n.",
+    "vi": "Sự hoàn tiền",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_135",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "An incorrect delivery",
+    "pos": "n. phr.",
+    "vi": "Sự giao hàng sai",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_136",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Replace damaged products",
+    "pos": "v. phr.",
+    "vi": "Thay thế các sản phẩm bị hư hỏng",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_137",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Mail a confirmation letter",
+    "pos": "v. phr.",
+    "vi": "Gửi thư xác nhận qua đường bưu điện",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_138",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Fax a purchase order",
+    "pos": "v. phr.",
+    "vi": "Gửi đơn đặt hàng qua máy fax",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_139",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Co-worker",
+    "pos": "n.",
+    "vi": "Đồng nghiệp",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_140",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Financial consultant",
+    "pos": "n. phr.",
+    "vi": "Chuyên viên tư vấn tài chính",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_141",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Employee",
+    "pos": "n.",
+    "vi": "Nhân viên",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_142",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Travel agent",
+    "pos": "n. phr.",
+    "vi": "Nhân viên đại lý du lịch",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_143",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Get to the hotel",
+    "pos": "v. phr.",
+    "vi": "Đến khách sạn",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_144",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Confirm a client meeting",
+    "pos": "v. phr.",
+    "vi": "Xác nhận cuộc họp với khách hàng",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_145",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Someone in finance",
+    "pos": "n. phr.",
+    "vi": "Ai đó ở bộ phận tài chính",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_146",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A report from one's last trip",
+    "pos": "n. phr.",
+    "vi": "Báo cáo từ chuyến công tác gần nhất",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_147",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Report",
+    "pos": "n./v.",
+    "vi": "Báo cáo",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_148",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Get lost",
+    "pos": "v. phr.",
+    "vi": "Bị lạc mất",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_149",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Most likely mean...",
+    "pos": "v. phr.",
+    "vi": "Có ý gì",
+    "topic": "Buổi 18 - Part 7",
+    "id": "toeic_150",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Do someone a favor",
+    "pos": "v. phr.",
+    "vi": "Giúp đỡ ai đó",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_151",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Probably",
+    "pos": "adv.",
+    "vi": "Có lẽ",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_152",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Take my shift",
+    "pos": "v. phr.",
+    "vi": "Làm thay ca làm của tôi",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_153",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "In exchange",
+    "pos": "prep. phr.",
+    "vi": "Để đổi lại",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_154",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Take over a shift",
+    "pos": "v. phr.",
+    "vi": "Nhận làm thay một ca làm",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_155",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Certainly",
+    "pos": "adv.",
+    "vi": "Chắc chắn, tất nhiên",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_156",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Update the manager",
+    "pos": "v. phr.",
+    "vi": "Cập nhật cho người quản lý",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_157",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Work schedule",
+    "pos": "n. phr.",
+    "vi": "Lịch làm việc",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_158",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Support a team",
+    "pos": "v. phr.",
+    "vi": "Cổ vũ một đội",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_159",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Exchange work shifts",
+    "pos": "v. phr.",
+    "vi": "Đổi ca làm việc",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_160",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Price estimate",
+    "pos": "n. phr.",
+    "vi": "Bản ước tính chi phí",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_161",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Have something painted",
+    "pos": "v. phr.",
+    "vi": "Thuê người sơn thứ gì đó",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_162",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "The whole exterior",
+    "pos": "n. phr.",
+    "vi": "Toàn bộ phần bên ngoài",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_163",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Fence",
+    "pos": "n.",
+    "vi": "Hàng rào",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_164",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Cost me $5,000",
+    "pos": "v. phr.",
+    "vi": "Tiêu tốn của tôi 5.000 đô la",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_165",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Quite a bit more than expected",
+    "pos": "adv. phr.",
+    "vi": "Cao hơn khá nhiều so với dự kiến",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_166",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Cost of paint and supplies",
+    "pos": "n. phr.",
+    "vi": "Chi phí sơn và vật liệu",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_167",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Quote someone a price",
+    "pos": "v. phr.",
+    "vi": "Báo giá cho ai",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_168",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Offer a good deal",
+    "pos": "v. phr.",
+    "vi": "Đưa ra một mức giá tốt",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_169",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A bit of a relief",
+    "pos": "n. phr.",
+    "vi": "Cảm thấy nhẹ nhõm hơn một chút",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_170",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Additional charges",
+    "pos": "n. phr.",
+    "vi": "Các khoản phí phát sinh",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_171",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Stay within our budget",
+    "pos": "v. phr.",
+    "vi": "Nằm trong phạm vi ngân sách",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_172",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Home improvement project",
+    "pos": "n. phr.",
+    "vi": "Dự án cải tạo nhà cửa",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_173",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Including the fence",
+    "pos": "prep. phr.",
+    "vi": "Bao gồm cả hàng rào",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_174",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Relieved",
+    "pos": "adj.",
+    "vi": "Cảm thấy nhẹ nhõm",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_175",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Complete on time",
+    "pos": "v. phr.",
+    "vi": "Hoàn thành đúng hạn",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_176",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Cost estimate",
+    "pos": "n. phr.",
+    "vi": "Bản ước tính chi phí",
+    "topic": "Buổi 17 - Part 3",
+    "id": "toeic_177",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Culinary adventures",
+    "pos": "n. phr.",
+    "vi": "Những trải nghiệm ẩm thực",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_178",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "For every taste",
+    "pos": "prep. phr.",
+    "vi": "Phù hợp với mọi khẩu vị",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_179",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Award-winning chefs",
+    "pos": "n. phr.",
+    "vi": "Những đầu bếp từng đoạt giải thưởng",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_180",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A classic dining experience",
+    "pos": "n. phr.",
+    "vi": "Trải nghiệm dùng bữa mang phong cách cổ điển",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_181",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be influenced by regional heritage",
+    "pos": "v. phr.",
+    "vi": "Chịu ảnh hưởng bởi di sản văn hóa địa phương",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_182",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Casual fare",
+    "pos": "n. phr.",
+    "vi": "Các món ăn theo phong cách bình dân",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_183",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Seasonal dishes",
+    "pos": "n. phr.",
+    "vi": "Các món ăn theo mùa",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_184",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Served on the stone terrace",
+    "pos": "v. phr.",
+    "vi": "Được phục vụ trên sân hiên lát đá",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_185",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Handmade chocolates or pastries",
+    "pos": "n. phr.",
+    "vi": "Sô-cô-la hoặc bánh ngọt làm thủ công",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_186",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "An ideal vacation destination",
+    "pos": "n. phr.",
+    "vi": "Điểm đến nghỉ dưỡng lý tưởng",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_187",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Career fair",
+    "pos": "n. phr.",
+    "vi": "Hội chợ việc làm",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_188",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Biggest event of the year",
+    "pos": "n. phr.",
+    "vi": "Sự kiện lớn nhất trong năm",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_189",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Even more participants",
+    "pos": "n. phr.",
+    "vi": "Nhiều người tham gia hơn nữa",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_190",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Terrific way",
+    "pos": "n. phr.",
+    "vi": "Cách tuyệt vời",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_191",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Throughout the state",
+    "pos": "prep. phr.",
+    "vi": "Khắp tiểu bang",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_192",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Open to the public",
+    "pos": "adj. phr.",
+    "vi": "Mở cửa cho công chúng",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_193",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Receive free admission",
+    "pos": "v. phr.",
+    "vi": "Được miễn phí vé vào cửa",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_194",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "List of events",
+    "pos": "n. phr.",
+    "vi": "Danh sách các sự kiện",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_195",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "This year's fair",
+    "pos": "n. phr.",
+    "vi": "Hội chợ năm nay",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_196",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Enclosure",
+    "pos": "n.",
+    "vi": "Tài liệu đính kèm",
+    "topic": "Buổi 16 - Part 6",
+    "id": "toeic_197",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Collect paper",
+    "pos": "v. phr.",
+    "vi": "Thu thập giấy",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_198",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Make a copy",
+    "pos": "v. phr.",
+    "vi": "Sao chép, in bản sao",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_199",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Press a button",
+    "pos": "v. phr.",
+    "vi": "Ấn nút",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_200",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Turn on the light",
+    "pos": "v. phr.",
+    "vi": "Bật đèn",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_201",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Line up",
+    "pos": "v. phr.",
+    "vi": "Xếp hàng",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_202",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Try on a coat",
+    "pos": "v. phr.",
+    "vi": "Thử mặc áo khoác",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_203",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Attract customers",
+    "pos": "v. phr.",
+    "vi": "Thu hút khách hàng",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_204",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Sportswear",
+    "pos": "n.",
+    "vi": "Quần áo thể thao",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_205",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Pick up merchandise",
+    "pos": "v. phr.",
+    "vi": "Chọn, lấy hàng hóa",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_206",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Point at",
+    "pos": "v. phr.",
+    "vi": "Chỉ vào",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_207",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Stroller",
+    "pos": "n.",
+    "vi": "Xe đẩy em bé",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_208",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Wear a helmet",
+    "pos": "v. phr.",
+    "vi": "Đội mũ bảo hiểm",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_209",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Carry wooden shelves",
+    "pos": "v. phr.",
+    "vi": "Mang các kệ gỗ",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_210",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Operate",
+    "pos": "v.",
+    "vi": "Vận hành",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_211",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Wrap boxes",
+    "pos": "v. phr.",
+    "vi": "Bọc, đóng gói các hộp",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_212",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Plastic",
+    "pos": "n./adj.",
+    "vi": "Nhựa",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_213",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Lean on the door",
+    "pos": "v. phr.",
+    "vi": "Dựa vào cửa",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_214",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Projector",
+    "pos": "n.",
+    "vi": "Máy chiếu",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_215",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Deliver a presentation",
+    "pos": "v. phr.",
+    "vi": "Thuyết trình",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_216",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Safety",
+    "pos": "n.",
+    "vi": "Sự an toàn",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_217",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Hang the sign",
+    "pos": "v. phr.",
+    "vi": "Treo tấm biển",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_218",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Sweep the floor",
+    "pos": "v. phr.",
+    "vi": "Quét sàn",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_219",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Wipe down the table",
+    "pos": "v. phr.",
+    "vi": "Lau sạch mặt bàn",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_220",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Stack the chairs",
+    "pos": "v. phr.",
+    "vi": "Xếp chồng các ghế",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_221",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Load a truck",
+    "pos": "v. phr.",
+    "vi": "Chất hàng lên xe tải",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_222",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Unload the goods",
+    "pos": "v. phr.",
+    "vi": "Dỡ hàng hóa xuống",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_223",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Reach for an item",
+    "pos": "v. phr.",
+    "vi": "Với tay lấy một món đồ",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_224",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Arrange the furniture",
+    "pos": "v. phr.",
+    "vi": "Sắp xếp đồ nội thất",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_225",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Surround",
+    "pos": "v.",
+    "vi": "Bao quanh",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_226",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Scaffolding",
+    "pos": "n.",
+    "vi": "Giàn giáo",
+    "topic": "Buổi 15 - Part 1",
+    "id": "toeic_227",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Daily nonstop flights",
+    "pos": "n. phr.",
+    "vi": "Các chuyến bay thẳng hằng ngày",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_228",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Undergo repair",
+    "pos": "v. phr.",
+    "vi": "Trải qua quá trình sửa chữa",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_229",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Proceed straight",
+    "pos": "v. phr.",
+    "vi": "Tiếp tục đi thẳng",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_230",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Without stopping",
+    "pos": "prep. phr.",
+    "vi": "Không dừng lại",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_231",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "The largest ever",
+    "pos": "adj. phr.",
+    "vi": "Lớn nhất từ trước đến nay",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_232",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Return",
+    "pos": "v.",
+    "vi": "Gửi lại",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_233",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "The signed copy of the agreement",
+    "pos": "n. phr.",
+    "vi": "Bản thỏa thuận đã ký",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_234",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Rental agreement",
+    "pos": "n. phr.",
+    "vi": "Hợp đồng thuê nhà",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_235",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Apartment manager's office",
+    "pos": "n. phr.",
+    "vi": "Văn phòng quản lý căn hộ",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_236",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Enclosed envelope",
+    "pos": "n. phr.",
+    "vi": "Phong bì đính kèm",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_237",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Be encouraged",
+    "pos": "v. phr.",
+    "vi": "Được khuyến khích",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_238",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Advertising strategy",
+    "pos": "n. phr.",
+    "vi": "Chiến lược quảng cáo",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_239",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A comprehensive strategy",
+    "pos": "n. phr.",
+    "vi": "Một chiến lược toàn diện",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_240",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Decrease",
+    "pos": "v./n.",
+    "vi": "Giảm",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_241",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Transportation costs",
+    "pos": "n. phr.",
+    "vi": "Chi phí vận chuyển",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_242",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Become familiar with",
+    "pos": "v. phr.",
+    "vi": "Làm quen với",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_243",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Competitor",
+    "pos": "n.",
+    "vi": "Đối thủ cạnh tranh",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_244",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Purchase of real estate",
+    "pos": "n. phr.",
+    "vi": "Việc mua bất động sản",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_245",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "A safe investment",
+    "pos": "n. phr.",
+    "vi": "Một khoản đầu tư an toàn",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_246",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Risky",
+    "pos": "adj.",
+    "vi": "Rủi ro",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_247",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Initially",
+    "pos": "adv.",
+    "vi": "Ban đầu",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_248",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Real estate investment",
+    "pos": "n. phr.",
+    "vi": "Đầu tư bất động sản",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_249",
+    "example": "",
+    "note": ""
+  },
+  {
+    "en": "Conveniently located",
+    "pos": "adj. phr.",
+    "vi": "Được đặt ở vị trí thuận tiện",
+    "topic": "Buổi 14 - Part 5",
+    "id": "toeic_250",
+    "example": "",
+    "note": ""
+  }
+];
+
+    /* ------------------------------------------------------------------------
+       2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       ------------------------------------------------------------------------ */
+    const STORAGE_KEY_WORDS = 'pastel_lexis_toeic_words_v1';
+    const STORAGE_KEY_PROGRESS = 'pastel_lexis_toeic_progress_v1';
+    const STORAGE_KEY_EXAMS = 'pastel_lexis_toeic_exams_v1';
+    const STORAGE_KEY_THEME = 'pastel_lexis_theme_v1';
+
+    let allWords = [];
+    let filteredWords = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let autoPlayTimer = null;
+    let speechRate = 1.0;
+
+    // Progress map: { [id]: { status: 'NEW' | 'LEARNING' | 'MASTERED', starred: boolean, streak: number } }
+    let progressMap = {};
+    let examHistory = [];
+
+    // Practice state
+    let currentPracticeMode = 'mcq';
+    let quizState = {
+      questions: [],
+      qIndex: 0,
+      score: 0,
+      answered: false,
+      direction: 'EN_TO_VI',
+      mistakes: []
+    };
+
+    let matchState = {
+      pairs: [],
+      tiles: [],
+      selectedTile: null,
+      matchedCount: 0,
+      attempts: 0,
+      startTime: 0,
+      timerInterval: null
+    };
+
+    let examState = {
+      active: false,
+      questions: [],
+      qIndex: 0,
+      userAnswers: [],
+      secondsLeft: 600,
+      timerInterval: null
+    };
+
+    /* ------------------------------------------------------------------------
+       3. INITIALIZATION & THEME MANAGEMENT
+       ------------------------------------------------------------------------ */
+    function initApp() {
+      loadTheme();
+      loadDataFromStorage();
+      populateTopicDropdowns();
+      applyFilters();
+      renderPracticeMode();
+      renderStatsView();
+      setupKeyboardShortcuts();
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeButtonUI(savedTheme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(STORAGE_KEY_THEME, next);
+      updateThemeButtonUI(next);
+      showToast(next === 'dark' ? '🌙 Đã bật giao diện Tối Pastel dịu mắt' : '☀️ Đã bật giao diện Sáng Pastel');
+    }
+
+    function updateThemeButtonUI(theme) {
+      const icon = document.getElementById('themeIcon');
+      const text = document.getElementById('themeText');
+      if (theme === 'dark') {
+        icon.textContent = '☀️';
+        text.textContent = 'Sáng';
+      } else {
+        icon.textContent = '🌙';
+        text.textContent = 'Tối';
+      }
+    }
+
+    function loadDataFromStorage() {
+      try {
+        const rawWords = localStorage.getItem(STORAGE_KEY_WORDS);
+        if (rawWords) {
+          const parsed = JSON.parse(rawWords);
+          allWords = Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(DEFAULT_VOCABULARY);
+        } else {
+          allWords = structuredClone(DEFAULT_VOCABULARY);
+          saveWordsToStorage();
+        }
+
+        const rawProg = localStorage.getItem(STORAGE_KEY_PROGRESS);
+        progressMap = rawProg ? JSON.parse(rawProg) : {};
+
+        const rawExams = localStorage.getItem(STORAGE_KEY_EXAMS);
+        examHistory = rawExams ? JSON.parse(rawExams) : [];
+      } catch (e) {
+        console.error('Storage error:', e);
+        allWords = structuredClone(DEFAULT_VOCABULARY);
+        progressMap = {};
+        examHistory = [];
+      }
+    }
+
+    function saveWordsToStorage() {
+      localStorage.setItem(STORAGE_KEY_WORDS, JSON.stringify(allWords));
+    }
+
+    function saveProgressToStorage() {
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressMap));
+      updateStatsRibbon();
+    }
+
+    function getWordProgress(id) {
+      if (!progressMap[id]) {
+        progressMap[id] = { status: 'NEW', starred: false, streak: 0 };
+      }
+      return progressMap[id];
+    }
+
+    /* ------------------------------------------------------------------------
+       4. NAVIGATION, FILTERS & STATS RIBBON
+       ------------------------------------------------------------------------ */
+    function switchView(viewName) {
+      stopAutoPlay();
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'view-' + viewName);
+      });
+
+      if (viewName === 'library') renderVocabTable();
+      if (viewName === 'stats') renderStatsView();
+      if (viewName === 'practice' && !examState.active) renderPracticeMode();
+    }
+
+    function populateTopicDropdowns() {
+      const topics = [...new Set(allWords.map(w => w.topic))];
+      const filterSelect = document.getElementById('topicFilter');
+      const prevVal = filterSelect.value;
+
+      filterSelect.innerHTML = `<option value="ALL">Tất cả chủ đề (${allWords.length} từ)</option>`;
+      topics.forEach(t => {
+        const count = allWords.filter(w => w.topic === t).length;
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = `${t} (${count} từ)`;
+        filterSelect.appendChild(opt);
+      });
+
+      if ([...filterSelect.options].some(o => o.value === prevVal)) {
+        filterSelect.value = prevVal;
+      }
+
+      const datalist = document.getElementById('topicSuggestions');
+      datalist.innerHTML = topics.map(t => `<option value="${escapeHtml(t)}">`).join('');
+    }
+
+    function applyFilters() {
+      const topicVal = document.getElementById('topicFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+      const query = document.getElementById('globalSearch').value.trim().toLowerCase();
+
+      filteredWords = allWords.filter(word => {
+        const prog = getWordProgress(word.id);
+        if (topicVal !== 'ALL' && word.topic !== topicVal) return false;
+        if (statusVal === 'NEW' && prog.status !== 'NEW') return false;
+        if (statusVal === 'LEARNING' && prog.status !== 'LEARNING') return false;
+        if (statusVal === 'MASTERED' && prog.status !== 'MASTERED') return false;
+        if (statusVal === 'STARRED' && !prog.starred) return false;
+
+        if (query) {
+          const haystack = `${word.en} ${word.vi} ${word.pos} ${word.topic}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      currentIndex = 0;
+      isFlipped = false;
+      updateStatsRibbon();
+      renderCurrentFlashcard();
+      renderVocabTable();
+    }
+
+    function updateStatsRibbon() {
+      let mastered = 0, learning = 0, starred = 0;
+      allWords.forEach(w => {
+        const p = getWordProgress(w.id);
+        if (p.status === 'MASTERED') mastered++;
+        else if (p.status === 'LEARNING') learning++;
+        if (p.starred) starred++;
+      });
+
+      document.getElementById('statTotalWords').textContent = allWords.length;
+      document.getElementById('statMastered').textContent = mastered;
+      document.getElementById('statLearning').textContent = learning;
+      document.getElementById('statStarred').textContent = starred;
+    }
+
+    /* ------------------------------------------------------------------------
+       5. 3D FLASHCARD STUDIO ENGINE & TEXT-TO-SPEECH
+       ------------------------------------------------------------------------ */
+    function renderCurrentFlashcard() {
+      const inner = document.getElementById('flashcardInner');
+      inner.classList.toggle('is-flipped', isFlipped);
+
+      if (filteredWords.length === 0) {
+        document.getElementById('cardCounterText').textContent = 'Thẻ 0 / 0';
+        document.getElementById('deckProgressFill').style.width = '0%';
+        document.getElementById('deckPercentText').textContent = '0%';
+        document.getElementById('cardFrontWord').textContent = 'Không tìm thấy từ phù hợp';
+        document.getElementById('cardFrontHint').textContent = 'Hãy thử chọn lại bộ lọc hoặc thêm từ vựng mới nhé!';
+        document.getElementById('cardBackMeaning').textContent = 'Danh sách trống';
+        return;
+      }
+
+      if (currentIndex >= filteredWords.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = filteredWords.length - 1;
+
+      const card = filteredWords[currentIndex];
+      const prog = getWordProgress(card.id);
+
+      const pct = Math.round(((currentIndex + 1) / filteredWords.length) * 100);
+      document.getElementById('cardCounterText').textContent = `Thẻ ${currentIndex + 1} / ${filteredWords.length}`;
+      document.getElementById('deckProgressFill').style.width = pct + '%';
+      document.getElementById('deckPercentText').textContent = pct + '%';
+
+      // Front face
+      document.getElementById('cardFrontTopic').textContent = card.topic;
+      document.getElementById('cardFrontPos').textContent = card.pos;
+      document.getElementById('cardFrontWord').textContent = card.en;
+      document.getElementById('cardFrontHint').textContent = card.example
+        ? `💡 Gợi ý: "${card.example}"`
+        : 'Nhấn vào thẻ hoặc phím Space để xem nghĩa tiếng Việt';
+
+      // Back face
+      document.getElementById('cardBackTopic').textContent = card.topic;
+      document.getElementById('cardBackPos').textContent = card.pos;
+      document.getElementById('cardBackWordRef').textContent = card.en;
+      document.getElementById('cardBackMeaning').textContent = card.vi;
+
+      const extraEl = document.getElementById('cardBackExtra');
+      if (card.example) {
+        extraEl.style.display = 'block';
+        extraEl.textContent = `📝 Ví dụ: ${card.example}`;
+      } else {
+        extraEl.style.display = 'none';
+      }
+
+      // Star buttons
+      const starChar = prog.starred ? '⭐' : '☆';
+      ['starBtnFront', 'starBtnBack'].forEach(btnId => {
+        const btn = document.getElementById(btnId);
+        btn.textContent = starChar;
+        btn.classList.toggle('starred', prog.starred);
+      });
+
+      // Status badges
+      const statusMap = {
+        NEW: { label: 'Mới', cls: 'mastery-new' },
+        LEARNING: { label: 'Đang ôn tập', cls: 'mastery-learning' },
+        MASTERED: { label: 'Đã thuộc lòng', cls: 'mastery-mastered' }
+      };
+      const st = statusMap[prog.status] || statusMap.NEW;
+      ['cardFrontStatus', 'cardBackStatus'].forEach(stId => {
+        const el = document.getElementById(stId);
+        el.textContent = st.label;
+        el.className = 'mastery-pill ' + st.cls;
+      });
+    }
+
+    function flipCard() {
+      if (filteredWords.length === 0) return;
+      isFlipped = !isFlipped;
+      document.getElementById('flashcardInner').classList.toggle('is-flipped', isFlipped);
+    }
+
+    function nextCard() {
+      if (filteredWords.length === 0) return;
+      isFlipped = false;
+      currentIndex = (currentIndex + 1) % filteredWords.length;
+      renderCurrentFlashcard();
+    }
+
+    function prevCard() {
+      if (filteredWords.length === 0) return;
+      isFlipped = false;
+      currentIndex = (currentIndex - 1 + filteredWords.length) % filteredWords.length;
+      renderCurrentFlashcard();
+    }
+
+    function shuffleDeck() {
+      if (filteredWords.length <= 1) return;
+      for (let i = filteredWords.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredWords[i], filteredWords[j]] = [filteredWords[j], filteredWords[i]];
+      }
+      currentIndex = 0;
+      isFlipped = false;
+      renderCurrentFlashcard();
+      showToast('🔀 Đã xáo trộn ngẫu nhiên bộ thẻ!');
+    }
+
+    function toggleStarCurrent() {
+      if (filteredWords.length === 0) return;
+      const card = filteredWords[currentIndex];
+      const prog = getWordProgress(card.id);
+      prog.starred = !prog.starred;
+      saveProgressToStorage();
+      renderCurrentFlashcard();
+      showToast(prog.starred ? `⭐ Đã gắn sao cho "${card.en}"` : `Đã bỏ sao "${card.en}"`);
+    }
+
+    function rateCurrentCard(level) {
+      if (filteredWords.length === 0) return;
+      const card = filteredWords[currentIndex];
+      const prog = getWordProgress(card.id);
+
+      if (level === 'LEARNING') {
+        prog.status = 'LEARNING';
+        prog.streak = 0;
+        showToast(`😓 Đã đưa "${card.en}" vào danh sách cần ôn kỹ`);
+      } else if (level === 'GOOD') {
+        prog.streak = (prog.streak || 0) + 1;
+        prog.status = prog.streak >= 2 ? 'MASTERED' : 'LEARNING';
+        showToast(`🙂 Tuyệt vời! Tiến độ "${card.en}" đã được ghi nhận`);
+      } else if (level === 'MASTERED') {
+        prog.status = 'MASTERED';
+        prog.streak = 3;
+        showToast(`🥳 Xuất sắc! Bạn đã thuộc lòng "${card.en}"`);
+      }
+
+      saveProgressToStorage();
+      nextCard();
+    }
+
+    function toggleAutoPlay() {
+      const btn = document.getElementById('autoPlayBtn');
+      if (autoPlayTimer) {
+        stopAutoPlay();
+        showToast('⏸️ Đã dừng tự động chạy Flashcard');
+      } else {
+        if (filteredWords.length === 0) return;
+        btn.innerHTML = '⏸️ Dừng tự động';
+        btn.style.background = 'var(--pastel-pink-soft)';
+        btn.style.color = 'var(--pastel-pink-deep)';
+        speakCurrentWord();
+        autoPlayTimer = setInterval(() => {
+          if (!isFlipped) {
+            flipCard();
+          } else {
+            nextCard();
+            speakCurrentWord();
+          }
+        }, 2600);
+        showToast('▶️ Đang tự động lật & đọc thẻ mỗi 2.6 giây');
+      }
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      const btn = document.getElementById('autoPlayBtn');
+      if (btn) {
+        btn.innerHTML = '▶️ Tự động chạy';
+        btn.style.background = '';
+        btn.style.color = '';
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/\+.*$/, '').replace(/[()]/g, '');
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'en-US';
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentWord() {
+      if (filteredWords.length === 0) return;
+      speakText(filteredWords[currentIndex].en);
+    }
+
+    function cycleSpeechRate() {
+      const rates = [0.8, 1.0, 1.2];
+      const nextIdx = (rates.indexOf(speechRate) + 1) % rates.length;
+      speechRate = rates[nextIdx];
+      document.getElementById('speechRateLabel').textContent = speechRate.toFixed(1) + 'x';
+      showToast(`🔊 Tốc độ phát âm: ${speechRate.toFixed(1)}x`);
+    }
+
+    function setupKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const flashViewActive = document.getElementById('view-flashcards').classList.contains('active');
+        if (!flashViewActive) return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipCard();
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          nextCard();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          prevCard();
+        } else if (e.key.toLowerCase() === 'a') {
+          speakCurrentWord();
+        } else if (e.key.toLowerCase() === 's') {
+          toggleStarCurrent();
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       6. MULTI-MODE PRACTICE & TIMED EXAM ENGINE
+       ------------------------------------------------------------------------ */
+    function selectPracticeMode(mode) {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      if (matchState.timerInterval) clearInterval(matchState.timerInterval);
+      examState.active = false;
+
+      currentPracticeMode = mode;
+      document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
+      const activeBtn = document.getElementById('modeCard-' + mode);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      renderPracticeMode();
+    }
+
+    function getPracticePool() {
+      return filteredWords.length >= 4 ? filteredWords : allWords;
+    }
+
+    function renderPracticeMode() {
+      const arena = document.getElementById('practiceArena');
+      const pool = getPracticePool();
+
+      if (pool.length < 4) {
+        arena.innerHTML = `<div style="text-align:center;padding:30px;">
+          <h3>Cần ít nhất 4 từ vựng để bắt đầu luyện tập</h3>
+          <p style="color:var(--text-muted);margin-top:8px;">Hãy chọn lại "Tất cả chủ đề" ở thanh bộ lọc phía trên nhé!</p>
+        </div>`;
+        return;
+      }
+
+      if (currentPracticeMode === 'mcq') startMCQSession();
+      else if (currentPracticeMode === 'typing') startTypingSession();
+      else if (currentPracticeMode === 'match') startMatchingGame();
+      else if (currentPracticeMode === 'exam') renderExamSetup();
+    }
+
+    /* --- MODE 1: MULTIPLE CHOICE QUIZ --- */
+    function startMCQSession() {
+      const pool = shuffleArray([...getPracticePool()]).slice(0, 10);
+      quizState = {
+        questions: pool,
+        qIndex: 0,
+        score: 0,
+        answered: false,
+        direction: quizState.direction || 'EN_TO_VI',
+        mistakes: []
+      };
+      renderMCQQuestion();
+    }
+
+    function toggleMCQDirection() {
+      quizState.direction = quizState.direction === 'EN_TO_VI' ? 'VI_TO_EN' : 'EN_TO_VI';
+      startMCQSession();
+    }
+
+    function renderMCQQuestion() {
+      const arena = document.getElementById('practiceArena');
+      if (quizState.qIndex >= quizState.questions.length) {
+        renderPracticeSummary('Trắc nghiệm 4 đáp án', quizState.score, quizState.questions.length, quizState.mistakes, 'startMCQSession()');
+        return;
+      }
+
+      const target = quizState.questions[quizState.qIndex];
+      const allPool = allWords;
+      const distractors = shuffleArray(allPool.filter(w => w.id !== target.id)).slice(0, 3);
+      const options = shuffleArray([target, ...distractors]);
+      const isEnToVi = quizState.direction === 'EN_TO_VI';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      arena.innerHTML = `
+        <div class="quiz-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="topic-badge">Câu ${quizState.qIndex + 1} / ${quizState.questions.length}</span>
+            <span class="pos-badge">${target.pos}</span>
+            <button class="icon-pill-btn" onclick="toggleMCQDirection()">
+              🔄 Chiều hỏi: ${isEnToVi ? 'Anh → Việt' : 'Việt → Anh'}
+            </button>
+          </div>
+          <div style="font-weight:800;color:var(--pastel-mint-deep);">Điểm: ${quizState.score}</div>
+        </div>
+
+        <div class="quiz-question-box">
+          <div class="quiz-prompt-label">${isEnToVi ? 'Chọn nghĩa tiếng Việt đúng của từ:' : 'Chọn từ tiếng Anh tương ứng với nghĩa:'}</div>
+          <div class="quiz-prompt-word">${escapeHtml(isEnToVi ? target.en : target.vi)}</div>
+          ${isEnToVi ? `<button class="btn-soft" style="margin-top:12px;" onclick="speakText('${escapeJs(target.en)}')">🔊 Nghe phát âm</button>` : ''}
+        </div>
+
+        <div class="options-grid" id="mcqOptionsGrid">
+          ${options.map((opt, i) => `
+            <button class="option-btn" data-id="${opt.id}" onclick="handleMCQAnswer('${opt.id}', '${target.id}', this)">
+              <span class="option-letter">${letters[i]}</span>
+              <span>${escapeHtml(isEnToVi ? opt.vi : opt.en)}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="mcqFeedbackBar" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;min-height:44px;"></div>
+      `;
+
+      if (isEnToVi) speakText(target.en);
+    }
+
+    function handleMCQAnswer(selectedId, correctId, btnEl) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const target = quizState.questions[quizState.qIndex];
+      const prog = getWordProgress(target.id);
+      const isCorrect = selectedId === correctId;
+
+      document.querySelectorAll('#mcqOptionsGrid .option-btn').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.id === correctId) b.classList.add('correct');
+      });
+
+      if (isCorrect) {
+        quizState.score++;
+        prog.streak = (prog.streak || 0) + 1;
+        if (prog.streak >= 2) prog.status = 'MASTERED';
+        else if (prog.status === 'NEW') prog.status = 'LEARNING';
+      } else {
+        btnEl.classList.add('wrong');
+        prog.status = 'LEARNING';
+        prog.streak = 0;
+        quizState.mistakes.push(target);
+      }
+      saveProgressToStorage();
+
+      const fb = document.getElementById('mcqFeedbackBar');
+      fb.innerHTML = `
+        <div style="font-weight:700;color:${isCorrect ? 'var(--pastel-mint-deep)' : 'var(--pastel-pink-deep)'};">
+          ${isCorrect ? '🎉 Chính xác! Tuyệt vời!' : `💡 Đáp án đúng: "${escapeHtml(target.en)}" — ${escapeHtml(target.vi)}`}
+        </div>
+        <button class="btn-primary" onclick="nextMCQQuestion()">Câu tiếp theo ➡️</button>
+      `;
+    }
+
+    function nextMCQQuestion() {
+      quizState.qIndex++;
+      quizState.answered = false;
+      renderMCQQuestion();
+    }
+
+    /* --- MODE 2: TYPING / SPELLING RECALL --- */
+    function startTypingSession() {
+      const pool = shuffleArray([...getPracticePool()]).slice(0, 10);
+      quizState = {
+        questions: pool,
+        qIndex: 0,
+        score: 0,
+        answered: false,
+        mistakes: []
+      };
+      renderTypingQuestion();
+    }
+
+    function renderTypingQuestion() {
+      const arena = document.getElementById('practiceArena');
+      if (quizState.qIndex >= quizState.questions.length) {
+        renderPracticeSummary('Luyện gõ chính tả', quizState.score, quizState.questions.length, quizState.mistakes, 'startTypingSession()');
+        return;
+      }
+
+      const target = quizState.questions[quizState.qIndex];
+      const maskedHint = target.en.split(' ').map(w => w[0] + '_'.repeat(Math.max(0, w.length - 1))).join(' ');
+
+      arena.innerHTML = `
+        <div class="quiz-header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="topic-badge">Câu ${quizState.qIndex + 1} / ${quizState.questions.length}</span>
+            <span class="pos-badge">${target.pos}</span>
+          </div>
+          <div style="font-weight:800;color:var(--pastel-mint-deep);">Đúng: ${quizState.score}</div>
+        </div>
+
+        <div class="quiz-question-box">
+          <div class="quiz-prompt-label">Gõ lại từ / cụm từ tiếng Anh có nghĩa là:</div>
+          <div class="quiz-prompt-word" style="color:var(--pastel-pink-deep);">${escapeHtml(target.vi)}</div>
+          <div style="margin-top:10px;font-size:0.86rem;color:var(--text-muted);">
+            Gợi ý chữ cái đầu: <code style="font-weight:700;letter-spacing:1.5px;">${escapeHtml(maskedHint)}</code>
+          </div>
+        </div>
+
+        <form class="typing-input-wrap" onsubmit="checkTypingAnswer(event)">
+          <input type="text" id="typingAnswerInput" class="typing-field" placeholder="Nhập từ tiếng Anh tại đây..." autocomplete="off" autofocus />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button type="submit" id="typingSubmitBtn" class="btn-primary">✨ Kiểm tra đáp án</button>
+            <button type="button" class="btn-soft" onclick="revealTypingHint()">💡 Gợi ý thêm</button>
+          </div>
+        </form>
+
+        <div id="typingFeedback" style="margin-top:20px;text-align:center;"></div>
+      `;
+      setTimeout(() => document.getElementById('typingAnswerInput')?.focus(), 50);
+    }
+
+    function revealTypingHint() {
+      const target = quizState.questions[quizState.qIndex];
+      speakText(target.en);
+      showToast(`🔊 Đã phát âm từ cần tìm (${target.en.length} ký tự)`);
+    }
+
+    function checkTypingAnswer(e) {
+      e.preventDefault();
+      if (quizState.answered) {
+        quizState.qIndex++;
+        quizState.answered = false;
+        renderTypingQuestion();
+        return;
+      }
+
+      const inputEl = document.getElementById('typingAnswerInput');
+      const userVal = inputEl.value.trim();
+      if (!userVal) return;
+
+      quizState.answered = true;
+      const target = quizState.questions[quizState.qIndex];
+      const normalize = s => s.toLowerCase().replace(/[.,!?()]/g, '').replace(/\s+/g, ' ').trim();
+      const isCorrect = normalize(userVal) === normalize(target.en);
+
+      const prog = getWordProgress(target.id);
+      if (isCorrect) {
+        quizState.score++;
+        prog.status = 'MASTERED';
+        prog.streak = 3;
+      } else {
+        prog.status = 'LEARNING';
+        quizState.mistakes.push(target);
+      }
+      saveProgressToStorage();
+      speakText(target.en);
+
+      document.getElementById('typingSubmitBtn').textContent = 'Câu tiếp theo ➡️';
+      document.getElementById('typingFeedback').innerHTML = `
+        <div style="padding:14px 18px;border-radius:var(--radius-md);background:${isCorrect ? 'var(--pastel-mint-soft)' : 'var(--pastel-pink-soft)'};color:${isCorrect ? 'var(--pastel-mint-deep)' : 'var(--pastel-pink-deep)'};font-weight:700;">
+          ${isCorrect
+            ? `🎉 Chính xác tuyệt đối! "${escapeHtml(target.en)}"`
+            : `❌ Chưa chính xác. Đáp án chuẩn là: <span style="text-decoration:underline;">${escapeHtml(target.en)}</span>`}
+        </div>
+      `;
+    }
+
+    /* --- MODE 3: SPEED MATCHING PAIRS GAME --- */
+    function startMatchingGame() {
+      if (matchState.timerInterval) clearInterval(matchState.timerInterval);
+      const chosen = shuffleArray([...getPracticePool()]).slice(0, 6);
+      const tiles = [];
+      chosen.forEach(item => {
+        tiles.push({ pairId: item.id, text: item.en, lang: 'EN', matched: false });
+        tiles.push({ pairId: item.id, text: item.vi, lang: 'VI', matched: false });
+      });
+
+      matchState = {
+        pairs: chosen,
+        tiles: shuffleArray(tiles),
+        selectedTile: null,
+        matchedCount: 0,
+        attempts: 0,
+        startTime: Date.now(),
+        timerInterval: setInterval(updateMatchTimer, 200)
+      };
+      renderMatchingBoard();
+    }
+
+    function updateMatchTimer() {
+      const el = document.getElementById('matchTimerText');
+      if (el) {
+        const sec = ((Date.now() - matchState.startTime) / 1000).toFixed(1);
+        el.textContent = sec + 's';
+      }
+    }
+
+    function renderMatchingBoard() {
+      const arena = document.getElementById('practiceArena');
+      arena.innerHTML = `
+        <div class="quiz-header">
+          <div>
+            <span class="topic-badge">🧩 Ghép 6 cặp từ Anh - Việt</span>
+          </div>
+          <div style="display:flex;gap:14px;align-items:center;font-weight:700;">
+            <span>⏱️ <span id="matchTimerText">0.0s</span></span>
+            <span>✅ <span id="matchCountText">${matchState.matchedCount} / 6</span></span>
+            <button class="btn-soft" onclick="startMatchingGame()">🔄 Ván mới</button>
+          </div>
+        </div>
+
+        <div class="match-grid" id="matchGridBoard">
+          ${matchState.tiles.map((t, idx) => `
+            <button class="match-tile ${t.matched ? 'matched' : ''}" id="tile-${idx}" onclick="handleTileClick(${idx})">
+              ${escapeHtml(t.text)}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function handleTileClick(idx) {
+      const tile = matchState.tiles[idx];
+      if (tile.matched) return;
+      if (tile.lang === 'EN') speakText(tile.text);
+
+      const btn = document.getElementById('tile-' + idx);
+      if (matchState.selectedTile === null) {
+        matchState.selectedTile = idx;
+        btn.classList.add('selected');
+        return;
+      }
+
+      if (matchState.selectedTile === idx) {
+        btn.classList.remove('selected');
+        matchState.selectedTile = null;
+        return;
+      }
+
+      const firstIdx = matchState.selectedTile;
+      const firstTile = matchState.tiles[firstIdx];
+      const firstBtn = document.getElementById('tile-' + firstIdx);
+      matchState.attempts++;
+
+      if (firstTile.pairId === tile.pairId && firstTile.lang !== tile.lang) {
+        firstTile.matched = true;
+        tile.matched = true;
+        firstBtn.classList.remove('selected');
+        firstBtn.classList.add('matched');
+        btn.classList.add('matched');
+        matchState.selectedTile = null;
+        matchState.matchedCount++;
+
+        const countEl = document.getElementById('matchCountText');
+        if (countEl) countEl.textContent = `${matchState.matchedCount} / 6`;
+
+        if (matchState.matchedCount === 6) {
+          clearInterval(matchState.timerInterval);
+          const totalSec = ((Date.now() - matchState.startTime) / 1000).toFixed(1);
+          setTimeout(() => {
+            document.getElementById('practiceArena').innerHTML = `
+              <div style="text-align:center;padding:24px;">
+                <div style="font-size:3rem;margin-bottom:10px;">🏆</div>
+                <h2 style="color:var(--pastel-mint-deep);">Hoàn thành xuất sắc!</h2>
+                <p style="font-size:1.05rem;margin:10px 0 20px;color:var(--text-secondary);">
+                  Bạn đã ghép đúng 6 cặp từ trong <strong>${totalSec} giây</strong> (${matchState.attempts} lượt chọn).
+                </p>
+                <button class="btn-primary" onclick="startMatchingGame()">🎮 Chơi tiếp ván mới</button>
+              </div>
+            `;
+          }, 450);
+        }
+      } else {
+        firstBtn.classList.remove('selected');
+        firstBtn.classList.add('shake');
+        btn.classList.add('shake');
+        matchState.selectedTile = null;
+        setTimeout(() => {
+          firstBtn.classList.remove('shake');
+          btn.classList.remove('shake');
+        }, 380);
+      }
+    }
+
+    /* --- MODE 4: COMPREHENSIVE TIMED EXAM --- */
+    function renderExamSetup() {
+      const arena = document.getElementById('practiceArena');
+      const poolCount = getPracticePool().length;
+      arena.innerHTML = `
+        <div style="text-align:center;padding:20px 10px;">
+          <div style="font-size:3rem;margin-bottom:10px;">📝</div>
+          <h2 style="color:var(--pastel-peach-deep);margin-bottom:8px;">Chế độ Kiểm tra Tổng hợp TOEIC</h2>
+          <p style="color:var(--text-secondary);max-width:520px;margin:0 auto 22px;">
+            Hệ thống sẽ tạo ngẫu nhiên đề thi từ bộ từ vựng đang chọn (${poolCount} từ), kết hợp cả trắc nghiệm Anh-Việt, Việt-Anh và điền từ.
+          </p>
+
+          <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;">
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Số lượng câu hỏi</label>
+              <select id="examCountSelect" class="pastel-select">
+                <option value="10">10 câu (5 phút)</option>
+                <option value="15" selected>15 câu (8 phút)</option>
+                <option value="25">25 câu (12 phút)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="startTimedExam()">🚀 Bắt đầu làm bài kiểm tra</button>
+        </div>
+      `;
+    }
+
+    function startTimedExam() {
+      const count = parseInt(document.getElementById('examCountSelect')?.value || '15', 10);
+      const pool = shuffleArray([...getPracticePool()]);
+      const selected = pool.slice(0, Math.min(count, pool.length));
+
+      const questions = selected.map((word, idx) => {
+        const type = idx % 3 === 2 ? 'TYPE' : (idx % 2 === 0 ? 'EN_VI' : 'VI_EN');
+        const distractors = shuffleArray(allWords.filter(w => w.id !== word.id)).slice(0, 3);
+        const options = shuffleArray([word, ...distractors]);
+        return { word, type, options };
+      });
+
+      examState = {
+        active: true,
+        questions,
+        qIndex: 0,
+        userAnswers: new Array(questions.length).fill(''),
+        secondsLeft: count === 10 ? 300 : (count === 15 ? 480 : 720),
+        timerInterval: setInterval(() => {
+          examState.secondsLeft--;
+          updateExamClock();
+          if (examState.secondsLeft <= 0) submitTimedExam();
+        }, 1000)
+      };
+
+      renderExamQuestion();
+    }
+
+    function updateExamClock() {
+      const el = document.getElementById('examClockText');
+      if (!el) return;
+      const m = String(Math.floor(examState.secondsLeft / 60)).padStart(2, '0');
+      const s = String(examState.secondsLeft % 60).padStart(2, '0');
+      el.textContent = `${m}:${s}`;
+    }
+
+    function renderExamQuestion() {
+      const arena = document.getElementById('practiceArena');
+      const qObj = examState.questions[examState.qIndex];
+      const savedAns = examState.userAnswers[examState.qIndex];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let promptLabel = '';
+      let promptMain = '';
+      let bodyHtml = '';
+
+      if (qObj.type === 'EN_VI') {
+        promptLabel = 'Chọn nghĩa tiếng Việt đúng:';
+        promptMain = `${qObj.word.en} (${qObj.word.pos})`;
+        bodyHtml = `<div class="options-grid">
+          ${qObj.options.map((opt, i) => `
+            <button class="option-btn ${savedAns === opt.id ? 'selected' : ''}"
+              style="${savedAns === opt.id ? 'border-color:var(--pastel-lavender-deep);background:var(--pastel-lavender-soft);' : ''}"
+              onclick="selectExamOption('${opt.id}')">
+              <span class="option-letter">${letters[i]}</span>
+              <span>${escapeHtml(opt.vi)}</span>
+            </button>
+          `).join('')}
+        </div>`;
+      } else if (qObj.type === 'VI_EN') {
+        promptLabel = 'Chọn từ tiếng Anh tương ứng:';
+        promptMain = `${qObj.word.vi} (${qObj.word.pos})`;
+        bodyHtml = `<div class="options-grid">
+          ${qObj.options.map((opt, i) => `
+            <button class="option-btn ${savedAns === opt.id ? 'selected' : ''}"
+              style="${savedAns === opt.id ? 'border-color:var(--pastel-lavender-deep);background:var(--pastel-lavender-soft);' : ''}"
+              onclick="selectExamOption('${opt.id}')">
+              <span class="option-letter">${letters[i]}</span>
+              <span>${escapeHtml(opt.en)}</span>
+            </button>
+          `).join('')}
+        </div>`;
+      } else {
+        promptLabel = 'Điền từ tiếng Anh phù hợp với nghĩa:';
+        promptMain = `${qObj.word.vi} (${qObj.word.pos})`;
+        bodyHtml = `<div class="typing-input-wrap">
+          <input type="text" id="examTypeBox" class="typing-field" value="${escapeHtml(savedAns)}"
+            placeholder="Gõ đáp án tiếng Anh..." oninput="examState.userAnswers[examState.qIndex] = this.value" />
+        </div>`;
+      }
+
+      arena.innerHTML = `
+        <div class="quiz-header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="topic-badge">Câu ${examState.qIndex + 1} / ${examState.questions.length}</span>
+            <span style="font-weight:700;color:var(--pastel-pink-deep);">⏳ <span id="examClockText">08:00</span></span>
+          </div>
+          <button class="btn-mint" onclick="submitTimedExam()">📩 Nộp bài & Chấm điểm</button>
+        </div>
+
+        <div class="quiz-question-box">
+          <div class="quiz-prompt-label">${promptLabel}</div>
+          <div class="quiz-prompt-word">${escapeHtml(promptMain)}</div>
+        </div>
+
+        ${bodyHtml}
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:10px;">
+          <button class="nav-arrow-btn" onclick="moveExamQuestion(-1)" ${examState.qIndex === 0 ? 'disabled' : ''}>⬅️ Câu trước</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+            ${examState.questions.map((_, idx) => `
+              <button onclick="jumpExamQuestion(${idx})"
+                style="width:32px;height:32px;border-radius:9px;font-weight:700;font-size:0.8rem;
+                background:${idx === examState.qIndex ? 'var(--pastel-pink)' : (examState.userAnswers[idx] ? 'var(--pastel-mint-soft)' : 'var(--bg-muted)')};
+                color:${idx === examState.qIndex ? '#fff' : 'var(--text-primary)'};">
+                ${idx + 1}
+              </button>
+            `).join('')}
+          </div>
+          <button class="nav-arrow-btn" onclick="moveExamQuestion(1)" ${examState.qIndex === examState.questions.length - 1 ? 'disabled' : ''}>Câu sau ➡️</button>
+        </div>
+      `;
+      updateExamClock();
+    }
+
+    function selectExamOption(optId) {
+      examState.userAnswers[examState.qIndex] = optId;
+      renderExamQuestion();
+    }
+
+    function moveExamQuestion(delta) {
+      const next = examState.qIndex + delta;
+      if (next >= 0 && next < examState.questions.length) {
+        examState.qIndex = next;
+        renderExamQuestion();
+      }
+    }
+
+    function jumpExamQuestion(idx) {
+      examState.qIndex = idx;
+      renderExamQuestion();
+    }
+
+    function submitTimedExam() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      examState.active = false;
+
+      let correctCount = 0;
+      const mistakes = [];
+      const normalize = s => String(s || '').toLowerCase().replace(/[.,!?()]/g, '').replace(/\s+/g, ' ').trim();
+
+      examState.questions.forEach((qObj, idx) => {
+        const ans = examState.userAnswers[idx];
+        let isRight = false;
+        if (qObj.type === 'TYPE') {
+          isRight = normalize(ans) === normalize(qObj.word.en);
+        } else {
+          isRight = ans === qObj.word.id;
+        }
+
+        const prog = getWordProgress(qObj.word.id);
+        if (isRight) {
+          correctCount++;
+          if (prog.status === 'NEW') prog.status = 'LEARNING';
+        } else {
+          prog.status = 'LEARNING';
+          mistakes.push(qObj.word);
+        }
+      });
+      saveProgressToStorage();
+
+      const score10 = ((correctCount / examState.questions.length) * 10).toFixed(1);
+      examHistory.unshift({
+        date: new Date().toLocaleString('vi-VN'),
+        correct: correctCount,
+        total: examState.questions.length,
+        score10
+      });
+      examHistory = examHistory.slice(0, 15);
+      localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examHistory));
+
+      renderPracticeSummary(`Bài kiểm tra Tổng hợp (Điểm: ${score10}/10)`, correctCount, examState.questions.length, mistakes, 'renderExamSetup()');
+    }
+
+    function renderPracticeSummary(title, correct, total, mistakes, retryFnStr) {
+      const arena = document.getElementById('practiceArena');
+      const pct = Math.round((correct / total) * 100);
+      arena.innerHTML = `
+        <div style="text-align:center;padding:16px;">
+          <div style="font-size:3.2rem;margin-bottom:8px;">${pct >= 80 ? '🎉' : (pct >= 50 ? '🌸' : '💪')}</div>
+          <h2 style="color:var(--pastel-pink-deep);">${escapeHtml(title)}</h2>
+          <p style="font-size:1.15rem;font-weight:700;margin:10px 0 18px;">
+            Bạn trả lời đúng <span style="color:var(--pastel-mint-deep);">${correct} / ${total}</span> câu (${pct}%)
+          </p>
+          <button class="btn-primary" onclick="${retryFnStr}">🔄 Luyện tập lượt mới</button>
+        </div>
+
+        ${mistakes.length > 0 ? `
+          <div style="margin-top:24px;border-top:1.5px dashed var(--border-subtle);padding-top:18px;">
+            <h4 style="color:var(--pastel-pink-deep);margin-bottom:12px;">📌 Các từ cần ôn lại (${mistakes.length} từ):</h4>
+            <div style="display:grid;gap:10px;">
+              ${mistakes.map(m => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg-elevated);border-radius:var(--radius-md);border:1px solid var(--border-subtle);gap:10px;">
+                  <div>
+                    <strong>${escapeHtml(m.en)}</strong> <span style="color:var(--pastel-peach-deep);font-style:italic;">(${escapeHtml(m.pos)})</span>
+                    <div style="font-size:0.88rem;color:var(--text-secondary);">${escapeHtml(m.vi)}</div>
+                  </div>
+                  <button class="mini-circle-btn" onclick="speakText('${escapeJs(m.en)}')">🔊</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       7. VOCABULARY MANAGER (ADD / EDIT / DELETE / BULK IMPORT / EXPORT)
+       ------------------------------------------------------------------------ */
+    function handleAddWord(e) {
+      e.preventDefault();
+      const en = document.getElementById('inputEn').value.trim();
+      const pos = document.getElementById('inputPos').value.trim();
+      const vi = document.getElementById('inputVi').value.trim();
+      const topic = document.getElementById('inputTopic').value.trim() || 'Từ vựng tự thêm';
+      const example = document.getElementById('inputExample').value.trim();
+
+      if (!en || !vi) return;
+
+      const newWord = {
+        id: 'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        en,
+        pos,
+        vi,
+        topic,
+        example,
+        note: ''
+      };
+
+      allWords.unshift(newWord);
+      saveWordsToStorage();
+      populateTopicDropdowns();
+      applyFilters();
+      renderVocabTable();
+
+      document.getElementById('inputEn').value = '';
+      document.getElementById('inputVi').value = '';
+      document.getElementById('inputExample').value = '';
+      showToast(`✨ Đã thêm "${en}" vào bộ Flashcard!`);
+    }
+
+    function handleBulkImport() {
+      const raw = document.getElementById('bulkImportText').value.trim();
+      if (!raw) {
+        showToast('⚠️ Bạn chưa nhập nội dung từ vựng cần thêm.');
+        return;
+      }
+
+      const lines = raw.split(/
+?
+/).map(l => l.trim()).filter(Boolean);
+      const topic = document.getElementById('inputTopic').value.trim() || 'Từ vựng tự thêm';
+      let addedCount = 0;
+
+      lines.reverse().forEach((line, idx) => {
+        const parts = line.includes('|') ? line.split('|') : line.split(':');
+        if (parts.length >= 2) {
+          let en = '', pos = 'n./phr.', vi = '';
+          if (parts.length >= 3) {
+            en = parts[0].trim();
+            pos = parts[1].trim() || 'phr.';
+            vi = parts.slice(2).join(' ').trim();
+          } else {
+            en = parts[0].trim();
+            vi = parts[1].trim();
+          }
+          if (en && vi) {
+            allWords.unshift({
+              id: 'bulk_' + Date.now() + '_' + idx,
+              en,
+              pos,
+              vi,
+              topic,
+              example: '',
+              note: ''
+            });
+            addedCount++;
+          }
+        }
+      });
+
+      if (addedCount > 0) {
+        saveWordsToStorage();
+        populateTopicDropdowns();
+        applyFilters();
+        renderVocabTable();
+        document.getElementById('bulkImportText').value = '';
+        showToast(`🎉 Đã thêm thành công ${addedCount} từ vựng mới!`);
+      } else {
+        showToast('⚠️ Không nhận diện được dòng hợp lệ. Hãy dùng dấu | hoặc : để ngăn cách.');
+      }
+    }
+
+    function renderVocabTable() {
+      const tbody = document.getElementById('vocabTableBody');
+      const badge = document.getElementById('tableCountBadge');
+      if (!tbody) return;
+
+      badge.textContent = filteredWords.length;
+      tbody.innerHTML = filteredWords.map((w, idx) => `
+        <tr>
+          <td style="color:var(--text-muted);font-weight:600;">${idx + 1}</td>
+          <td>
+            <div style="font-weight:700;color:var(--text-primary);">${escapeHtml(w.en)}</div>
+            ${w.example ? `<div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(w.example)}</div>` : ''}
+          </td>
+          <td><span class="pos-badge">${escapeHtml(w.pos)}</span></td>
+          <td style="font-weight:500;">${escapeHtml(w.vi)}</td>
+          <td><span class="topic-badge" style="font-size:0.74rem;">${escapeHtml(w.topic)}</span></td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button class="mini-circle-btn" style="display:inline-grid;width:32px;height:32px;font-size:0.88rem;" onclick="speakText('${escapeJs(w.en)}')" title="Nghe">🔊</button>
+            <button class="mini-circle-btn" style="display:inline-grid;width:32px;height:32px;font-size:0.88rem;" onclick="openEditModal('${w.id}')" title="Sửa">✏️</button>
+            <button class="mini-circle-btn" style="display:inline-grid;width:32px;height:32px;font-size:0.88rem;" onclick="deleteWord('${w.id}')" title="Xóa">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openEditModal(id) {
+      const word = allWords.find(w => w.id === id);
+      if (!word) return;
+      document.getElementById('editWordId').value = word.id;
+      document.getElementById('editEn').value = word.en;
+      document.getElementById('editPos').value = word.pos;
+      document.getElementById('editTopic').value = word.topic;
+      document.getElementById('editVi').value = word.vi;
+      document.getElementById('editExample').value = word.example || '';
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    function saveEditedWord(e) {
+      e.preventDefault();
+      const id = document.getElementById('editWordId').value;
+      const word = allWords.find(w => w.id === id);
+      if (!word) return;
+
+      word.en = document.getElementById('editEn').value.trim();
+      word.pos = document.getElementById('editPos').value.trim();
+      word.topic = document.getElementById('editTopic').value.trim();
+      word.vi = document.getElementById('editVi').value.trim();
+      word.example = document.getElementById('editExample').value.trim();
+
+      saveWordsToStorage();
+      populateTopicDropdowns();
+      applyFilters();
+      closeEditModal();
+      showToast('✅ Đã cập nhật thông tin từ vựng!');
+    }
+
+    function deleteWord(id) {
+      const word = allWords.find(w => w.id === id);
+      if (!word) return;
+      if (!confirm(`Bạn có chắc muốn xóa từ "${word.en}" không?`)) return;
+
+      allWords = allWords.filter(w => w.id !== id);
+      saveWordsToStorage();
+      populateTopicDropdowns();
+      applyFilters();
+      showToast(`🗑️ Đã xóa "${word.en}"`);
+    }
+
+    function resetToDefaultDeck() {
+      if (!confirm('Khôi phục lại toàn bộ 250 từ vựng TOEIC gốc từ file PDF? (Các từ tự thêm sẽ bị thay thế)')) return;
+      allWords = structuredClone(DEFAULT_VOCABULARY);
+      saveWordsToStorage();
+      populateTopicDropdowns();
+      applyFilters();
+      showToast('🔄 Đã khôi phục đầy đủ 250 từ vựng TOEIC gốc!');
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        words: allWords,
+        progress: progressMap
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `PastelLexis_TOEIC_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 Đã tải xuống file sao lưu dữ liệu!');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.words)) {
+            allWords = data.words;
+            if (data.progress) progressMap = data.progress;
+            saveWordsToStorage();
+            saveProgressToStorage();
+            populateTopicDropdowns();
+            applyFilters();
+            showToast(`📂 Đã khôi phục ${allWords.length} từ vựng từ file sao lưu!`);
+          } else {
+            showToast('⚠️ File JSON không đúng định dạng của ứng dụng.');
+          }
+        } catch (err) {
+          showToast('⚠️ Lỗi đọc file JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ------------------------------------------------------------------------
+       8. LEARNING PROGRESS & EXAM ANALYTICS VIEW
+       ------------------------------------------------------------------------ */
+    function renderStatsView() {
+      const container = document.getElementById('topicProgressContainer');
+      const historyEl = document.getElementById('examHistoryContainer');
+      if (!container) return;
+
+      const topics = [...new Set(allWords.map(w => w.topic))];
+      container.innerHTML = topics.map(t => {
+        const list = allWords.filter(w => w.topic === t);
+        const mastered = list.filter(w => getWordProgress(w.id).status === 'MASTERED').length;
+        const pct = list.length ? Math.round((mastered / list.length) * 100) : 0;
+
+        return `
+          <div style="padding:16px;border-radius:var(--radius-md);background:var(--bg-elevated);border:1px solid var(--border-subtle);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:0.94rem;">${escapeHtml(t)}</strong>
+              <span style="font-size:0.82rem;font-weight:700;color:var(--pastel-mint-deep);">${mastered} / ${list.length} (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+            <div style="margin-top:10px;text-align:right;">
+              <button class="btn-soft" style="padding:6px 12px;font-size:0.8rem;" onclick="studyTopicDirectly('${escapeJs(t)}')">
+                📖 Học chủ đề này
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (examHistory.length === 0) {
+        historyEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Chưa có bài kiểm tra nào được hoàn thành. Hãy thử sức ở tab <strong>Luyện tập & Kiểm tra</strong> nhé!</p>`;
+      } else {
+        historyEl.innerHTML = `
+          <div style="display:grid;gap:10px;">
+            ${examHistory.map(item => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg-elevated);border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+                <div>
+                  <strong>Điểm: ${item.score10} / 10</strong>
+                  <span style="color:var(--text-secondary);font-size:0.86rem;margin-left:10px;">(Đúng ${item.correct}/${item.total} câu)</span>
+                </div>
+                <span style="font-size:0.82rem;color:var(--text-muted);">${item.date}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function studyTopicDirectly(topicName) {
+      document.getElementById('topicFilter').value = topicName;
+      document.getElementById('statusFilter').value = 'ALL';
+      applyFilters();
+      switchView('flashcards');
+    }
+
+    /* ------------------------------------------------------------------------
+       9. UTILITIES & TOAST HELPERS
+       ------------------------------------------------------------------------ */
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\/g, '\\').replace(/'/g, "\'");
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const item = document.createElement('div');
+      item.className = 'toast-item';
+      item.textContent = message;
+      container.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(8px)';
+        item.style.transition = 'all 0.25s ease';
+        setTimeout(() => item.remove(), 260);
+      }, 2600);
+    }
+
+    // Launch Application on DOM Ready
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
